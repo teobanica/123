@@ -1,0 +1,5 @@
+1000 k0 1.3201 odd in y1: min 0.8328 odd in y2: min 2.1505 odd in both: min 2.3367 even, min of lambda for |p-k0|>.3: 0.1372 even, second eigenvalue at k0: 2.1010 even at 2k0: 1.6407
+1500 k0 1.3694 odd in y1: min 0.7807 odd in y2: min 2.2139 odd in both: min 2.3902 even, min of lambda for |p-k0|>.3: 0.1281 even, second eigenvalue at k0: 2.0541 even at 2k0: 1.7982
+2500 k0 1.4275 odd in y1: min 0.6737 odd in y2: min 2.2526 odd in both: min 2.4242 even, min of lambda for |p-k0|>.3: 0.1613 even, second eigenvalue at k0: 1.9980 even at 2k0: 1.9983
+3500 k0 1.4636 odd in y1: min 0.5692 odd in y2: min 2.2382 odd in both: min 2.4231 even, min of lambda for |p-k0|>.3: 0.1423 even, second eigenvalue at k0: 1.9917 even at 2k0: 2.1297
+4400 k0 1.4864 odd in y1: min 0.4842 odd in y2: min 2.2045 odd in both: min 2.4095 even, min of lambda for |p-k0|>.3: 0.1264 even, second eigenvalue at k0: 2.0339 even at 2k0: 2.2131

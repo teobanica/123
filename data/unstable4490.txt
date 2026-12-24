@@ -1,0 +1,5 @@
+n=4490 a_c=91.58597 beta=0.1084, limits V^2=0.5846 and c_+^2=-1.0012 (mm/s)^2
+a_c-a=0.00020 eta=0.0166 f=0.9978, squared speeds: compressibility 0.0285, sounds 0.5887 0.0280
+a_c-a=0.00030 eta=0.0195 f=0.9970, squared speeds: compressibility 0.2679, sounds 0.5949 0.2589
+a_c-a=0.00050 eta=0.0238 f=0.9955, squared speeds: compressibility 0.5718, sounds 0.6505 0.5030
+a_c-a=0.00100 eta=0.0305 f=0.9927, squared speeds: compressibility 0.9502, sounds 0.9645 0.5594

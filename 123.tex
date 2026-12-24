@@ -1,0 +1,985 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defi}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Sound speeds in a supersolid gas of dysprosium atoms}
+\author{Banica 2.2 and Opus 5.6}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A gas of dysprosium atoms in a tube can become a supersolid, that is, a crystal and a superfluid at the same time. We study the crystals which are born when the roton minimum of the uniform gas touches $0$, in the extended Gross-Pitaevskii model. A supersolid has 2 sounds. When the birth is continuous and stable, one of the 2 speeds tends to the slope $V$ of the cone formed by the spectrum around the roton. The other one is the old sound of the uniform gas, after a jump, and the squared speed jumps down by an amount proportional to $a_c'(n)^2$, where $a_c$ is the critical scattering length and $n$ is the density. Our main result is the law of the 3 low branches near the birth, for the phase, the translations and the amplitude. The coupling in this law is given by the same jump, and the law is uniform in the wave number. For every stable crystal we also find an exact identity which shows how the 2 speeds repel each other. The proofs work for a large class of interactions, and on a line everything is explicit. For dysprosium 164 in a tube of 150 Hz we compute all the constants. For densities between 810 and 966 atoms per micrometer the birth is continuous for a crystal with fixed density, but this crystal is unstable. Just above 966 the slow sound becomes faster when the crystal grows, and this changes at the density 1003.
+\end{abstract}
+
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+What is the sound of a crystal which flows? In a crystal the atoms form a periodic pattern. In a superfluid they flow without friction. The idea that the same atoms can do both is old. Gross~\cite{Gr} found periodic solutions of his equation in 1957, and the question was discussed by Andreev and Lifshitz~\cite{AL} and by Leggett~\cite{Le} for solid helium. The first supersolids with a compressible pattern made by the atoms themselves were seen in 2019, in gases of dysprosium and erbium~\cite{Bo,C2,Ta}. Dysprosium is the best atom for this, because it is one of the 2 most magnetic elements, and because the supersolid can live for more than 1 second~\cite{So}.
+
+The atoms are in a tube, with their magnetic moments across the tube. The spectrum of the uniform gas has a minimum at a finite wave number $k_0$, called the roton minimum. When the scattering length $a$ decreases, the minimum goes down, and at a critical value $a_c$ it touches 0. After this the uniform gas is unstable, and a density pattern appears, with period $2\pi/k_0$. The critical value depends on the line density $n$, that is, the number of atoms per unit length of the tube. We are interested in the case where there are crystals just below $a_c$ whose pattern is very weak, and grows in a continuous way. We always choose the period which is locally the best one for the energy, and we say then that the crystal is born at $a_c$.
+
+A supersolid in a tube has 2 sounds, because 2 symmetries are broken, the phase and the translations. A small deformation of the crystal is a wave, and so is a small motion of the superfluid through the crystal. What are the 2 speeds when the crystal is born? At $a=a_c$ the spectrum has the form
+\[
+ \omega=V|k-k_0|
+\]
+near the point $k_0$, so the roton minimum becomes a cone. Here is our first result.
+
+\begin{introthm}\label{A}
+Suppose that the birth is continuous and stable. When $a$ increases to $a_c$, one of the $2$ speeds of sound of the crystal tends to the slope $V$ of the cone. The other one tends to a number $c_+$, which is the speed computed from the compressibility just below $a_c$.
+\end{introthm}
+
+So the crystal inherits its sound from the roton. The uniform gas knows the speed of this sound before there is any crystal. The other speed should be compared with the speed $c_0$ of the sound of the uniform gas, just above $a_c$.
+
+\begin{introthm}\label{B}
+There is a number $C>0$, depending only on the density, such that
+\[
+ c_0^2-c_+^2=C\,a_c'(n)^2 .
+\]
+So the old sound becomes slower when the crystal is born. The jump is $0$ exactly at the densities with $a_c'(n)=0$.
+\end{introthm}
+
+The 2 theorems are illustrated by the next picture, for $1500$ atoms of dysprosium per micrometer. On the left we have the spectrum of the uniform gas for 3 values of $a$, and on the right the speeds of sound. The slope of the cone on the left is the lower point on the right.
+
+\begin{center}
+\begin{tikzpicture}[x=1.78cm,y=.0195cm,>=stealth,font=\small]
+\draw[->] (0,0)--(3.45,0) node[right] {$k$};
+\draw[->] (0,0)--(0,215) node[right] {$\omega/2\pi$ (Hz)};
+\foreach \x in {1,2,3} \draw (\x,3)--(\x,-3) node[below] {$\x$};
+\foreach \y in {100,200} \draw (.03,\y)--(-.03,\y) node[left] {$\y$};
+\draw[black!45,thick] plot[smooth] coordinates {(0,0) (0.078,12.8) (0.312,43.5) (0.546,62.8) (0.78,73.9) (1.014,79.3) (1.248,81.1) (1.482,81.2) (1.716,81.8) (1.809,82.8) (1.841,83.3) (1.872,83.9) (1.903,84.5) (1.934,85.3) (1.965,86.1) (1.996,87.1) (2.028,88.1) (2.059,89.3) (2.09,90.6) (2.121,92) (2.152,93.6) (2.184,95.2) (2.215,97) (2.246,98.9) (2.277,101) (2.308,103.2) (2.34,105.5) (2.371,107.9) (2.402,110.4) (2.433,113.1) (2.464,115.9) (2.496,118.8) (2.605,130) (2.723,143.7) (2.841,158.9) (2.959,175.5) (3.077,193.6) (3.195,212.9)};
+\draw[blue,thick] plot[smooth] coordinates {(0,0) (0.078,12.5) (0.312,42.3) (0.546,60.1) (0.78,68.9) (1.014,70.9) (1.248,67.7) (1.482,60.5) (1.716,51) (1.809,47.4) (1.841,46.3) (1.872,45.3) (1.903,44.4) (1.934,43.7) (1.965,43) (1.996,42.6) (2.028,42.4) (2.059,42.4) (2.09,42.6) (2.121,43) (2.152,43.7) (2.184,44.7) (2.215,46) (2.246,47.5) (2.277,49.2) (2.308,51.2) (2.34,53.4) (2.371,55.9) (2.402,58.5) (2.433,61.3) (2.464,64.3) (2.496,67.5) (2.605,79.8) (2.723,94.9) (2.841,111.5) (2.959,129.5) (3.077,148.8) (3.195,169.2)};
+\draw[magenta,very thick] plot coordinates {(0,0) (0.078,12.5) (0.312,41.9) (0.546,59.3) (0.78,67.4) (1.014,68.4) (1.248,63.4) (1.482,53.2) (1.716,38.2) (1.809,30.9) (1.841,28.3) (1.872,25.6) (1.903,22.9) (1.934,20.1) (1.965,17.2) (1.996,14.2) (2.028,11.2) (2.059,8) (2.09,4.8) (2.136,0) (2.184,5.2) (2.215,8.7) (2.246,12.3) (2.277,15.9) (2.308,19.7) (2.34,23.4) (2.371,27.3) (2.402,31.2) (2.433,35.3) (2.464,39.3) (2.496,43.5) (2.605,58.6) (2.723,75.9) (2.841,94.2) (2.959,113.5) (3.077,133.8) (3.195,155)};
+\node[black!60] at (1.45,103) {$a_c+3$}; \node[blue] at (3.02,58) {$a_c+0.6$}; \draw[blue!60] (2.62,55)--(2.27,45); \node[magenta] at (1.62,18) {$a_c$};
+\end{tikzpicture}
+\quad
+\begin{tikzpicture}[x=.88cm,y=3.05cm,>=stealth,font=\small]
+\draw[->] (86.6,0)--(93.4,0) node[right] {$a$};
+\draw[->] (86.6,0)--(86.6,1.38) node[right] {speed (mm/s)};
+\foreach \x in {88,90,92} \draw (\x,.02)--(\x,-.02) node[below] {$\x$};
+\foreach \y in {0.5,1} \draw (86.66,\y)--(86.54,\y) node[left] {$\y$};
+\draw[black!40,dashed] (90.857,0)--(90.857,1.2);
+\draw[magenta,very thick] plot coordinates {(90.8571,0.977) (90.847,0.979) (90.817,0.983) (90.757,0.992) (90.657,1.005) (90.507,1.022) (90.357,1.036) (90.107,1.057) (89.857,1.074) (89.507,1.093) (89.157,1.109) (88.857,1.12) (88.357,1.134) (87.857,1.143) (87.357,1.149) (86.857,1.152)};
+\draw[blue,very thick] plot coordinates {(90.8571,0.674) (90.847,0.672) (90.817,0.666) (90.757,0.655) (90.657,0.637) (90.507,0.613) (90.357,0.591) (90.107,0.558) (89.857,0.527) (89.507,0.489) (89.157,0.454) (88.857,0.425) (88.357,0.382) (87.857,0.342) (87.357,0.305) (86.857,0.271)};
+\draw[magenta,very thick] plot coordinates {(90.8571,1.033) (91.1071,1.035) (91.3571,1.037) (91.6071,1.04) (91.8571,1.042) (92.3571,1.046) (92.8571,1.05)};
+\fill[white,draw=magenta,thick] (90.857,.9773) circle (1.7pt); \fill[magenta] (90.857,1.0326) circle (1.7pt); \fill[white,draw=blue,thick] (90.857,.6744) circle (1.7pt);
+\node at (91.27,.66) {$V$}; \node at (91.3,.935) {$c_+$}; \node at (91.1,1.12) {$c_0$}; \node[magenta] at (88.2,1.02) {$c_1$}; \node[blue] at (88.2,.5) {$c_2$};
+\end{tikzpicture}
+\end{center}
+
+Here $k$ is in inverse micrometers, and $a$ is in Bohr radii, with $a_c=90.857$. The jump is easy to see, and it was found numerically by Blakie, Chomaz, Baillie and Ferlaino~\cite{BCBF}. They noticed that the jump vanishes at about 2850 atoms per micrometer, and that this is also the density where $a_c(n)$ is maximal. They suggested that the 2 facts are related, and Theorem~\ref{B} proves it. For the phase diagram see~\cite{BBCF,SBB}, and for the dynamics when $a$ crosses $a_c$ see~\cite{KSG,Wo}.
+
+The equation for the 2 speeds in terms of the elastic constants of the crystal is known, and it is tested in detail in the paper of Platt, Baillie and Blakie~\cite{PBB}. They also study the 2 speeds near the transition, and they find that each one of them can be the faster one. The origin of the crystal sound in the roton is well known too, see for instance the review of Chomaz~\cite{C1}. We did not find in the literature the equality with $V$, which comes from the fact that the roton cone and the lattice have the same curvature and the same inertia, nor the formula for the jump.
+
+Where does the jump come from? Near the birth there is a third branch in the spectrum, given by the oscillations of the amplitude of the pattern. It has a gap $\Delta$, which tends to 0 when $a\to a_c$. The 3 branches were computed numerically by Ilg and B\"uchler~\cite{IB}, and by Hertkorn and collaborators~\cite{He} in a ring. The jump was explained in~\cite{BCBF} by an avoided crossing of the amplitude branch with a sound branch. The next theorem is the exact form of this mechanism, and it is the main result of the paper. We use units with $\hbar=m=1$, where $m$ is the mass of the atoms.
+
+\begin{introthm}\label{D}
+Suppose that the birth is continuous and stable. When $a\to a_c$ and the wave number $q$ tends to $0$, in any way, the $3$ lowest frequencies are given at the leading order by $\omega=Vq$ and by the $2$ positive solutions of
+\[
+ (\omega^2-c_0^2q^2)(\omega^2-V^2q^2-\Delta^2)=(c_0^2-c_+^2)\Delta^2q^2 .
+\]
+For $q\ll\Delta$ they are the $2$ sounds with speeds $V$ and $c_+$, and the gap. For $q\gg\Delta$ we find the speeds $V,V,c_0$ of the uniform gas at $a=a_c$.
+\end{introthm}
+
+So nothing jumps at a fixed wave number. The slope $c_+$ is seen only by waves which are longer than a certain length, and this length becomes infinite at $a=a_c$. The coupling between the branches does not contain a new constant, because it is given by the jump in Theorem~\ref{B}. Also, the gap $\Delta$ is $\sqrt2$ times the gap of the roton at the same distance on the other side of $a_c$.
+
+Our next result holds for every stable crystal, weak or strong. Let $c_1\geq c_2$ be the 2 speeds, and $c_\kappa$ the speed computed from the compressibility. Let $f$ be the superfluid fraction, and $c_l$ the speed of a wave of the lattice when only the normal part of the gas moves. Let $N$ be the number of atoms in one period. When we change the density, the period adapts itself, and we put $\nu=d\log N/d\log n$.
+
+\begin{introthm}\label{C}
+In every stable crystal the $2$ speeds of sound are the solutions of
+\[
+ (c^2-c_\kappa^2)(c^2-fc_l^2)=(1-f)\,\nu^2c_l^2\,c^2 .
+\]
+So both $c_\kappa$ and $\sqrt f\,c_l$ are between $c_2$ and $c_1$, with $c_1c_2=\sqrt f\,c_\kappa c_l$, and they are equal to the $2$ speeds exactly when $\nu=0$.
+\end{introthm}
+
+The equation is a new form of the one in~\cite{PBB}. The fact that $c_\kappa$ is between the 2 speeds is visible in the numerical results of~\cite{BCBF}, and it follows also from the sum rules of \v Sindik, Zawislak, Recati and Stringari~\cite{SZ}. What is new is the exact coupling, which contains only the number of atoms per period. In the experiment of Liebster and collaborators~\cite{Li}, with a driven gas of potassium, the analogous 3 speeds are 1.50, 1.66 and 1.94 mm/s, in the same order.
+
+The theorems are proved for a large class of interactions. On a line, without transverse variables, everything can be computed. Let $U$ be an interaction on the line which does not depend on the density, and $\widehat U$ its Fourier transform. The spectrum of the uniform gas is $\omega^2=\frac{k^2}2G(k)$ with $G(k)=\frac{k^2}2+2n\widehat U(k)$, and the roton touches 0 when $G(k_0)=G'(k_0)=0$.
+
+\begin{introthm}\label{E}
+On a line, and with an interaction which does not depend on the density, the crystal of fixed density is born in a continuous way if $G(2k_0)>\frac98k_0^2$, and not if $G(2k_0)<\frac98k_0^2$. In the first case we have
+\[
+ V^2=\frac{k_0^2}4\,G''(k_0),\qquad c_0^2-c_+^2=\frac{k_0^2\,G(2k_0)}{8G(2k_0)-9k_0^2}>\frac{k_0^2}8 ,
+\]
+so there is always a jump. The birth is stable if $c_+^2>0$, and unstable if $c_+^2<0$.
+\end{introthm}
+
+Weak crystals on a line were studied by Sep\'ulveda, Josserand and Rica~\cite{SJR} with one harmonic, and by Prestipino, Sergi and Bruno~\cite{PSB} with a variational method, who found that the crystal is more compressible than the uniform gas. The new point here is that the second harmonic of the wave function is chosen in the best way, and this gives the constant $\frac98$ and the exact jump.
+
+The last sentence of Theorem~\ref{E} is also important for dysprosium. If the density is fixed, then the crystal can be born in a continuous way and still be unstable, because in a long tube the gas can separate into parts with different densities. It is known that a continuous bifurcation does not exclude this, see Steinberg, Maucher, Gurevich and Thiele~\cite{SMGT} for dipolar gases, and Matthews and Cox~\cite{MC} for patterns with a conservation law. Here the stability at the birth is decided by the sign of $c_+^2$, which is explicit.
+
+For dysprosium the quantum fluctuations contribute a term which depends on the density, and this is why the curve $a_c(n)$ has a top. We compute everything for dysprosium 164 in a tube with transverse frequency 150 Hz. The crystal of fixed density is born in a continuous way for $810\leq n\leq4516$, in atoms per micrometer, in agreement with the numerical results of Smith, Baillie and Blakie~\cite{SBB}. But $c_+^2$ is negative close to the 2 ends, and the stable births are in the interval $967\leq n\leq4477$. Near the lower end of this interval, for $n<1003$, there is another surprise. The slow sound becomes faster when $a$ decreases and the crystal grows, while at higher densities it becomes slower.
+
+This paper is part of a project on sound across the periodic table. In the same approximation we studied sodium, erbium~\cite{LO} and chromium~\cite{OT}. With erbium the gas was in a tube too, but the pattern was not yet there. Everything here is at zero temperature and in the approximation of Gross and Pitaevskii, with the first correction coming from quantum fluctuations.
+
+The paper is organized as follows. Section 1 contains the equations. In Section 2 we study the cone of the roton, and in Section 3 the birth of the crystal. In Section 4 we prove the equation for the 2 speeds of sound, and in Section 5 we deduce Theorem~\ref{C}. Theorems~\ref{A} and \ref{B} are proved in Sections 6 and 7, and Theorem~\ref{D} in Section 8. Section 9 is about the gas on a line, with Theorem~\ref{E}. Section 10 contains the numbers for dysprosium, and Section 11 a summary of the programs and some questions.
+
+\section{Magnetic atoms in a tube}
+
+We write the points of the space as $(x,y)$, with $x\in\mathbb R$ along the tube and $y=(y_1,y_2)$ across it. The magnetic moments point in the direction of $y_2$. We use units where $\hbar$, the mass $m$ of the atoms, and the transverse frequency of the tube are equal to 1. For a wave function $\psi(x,y)$ the energy per unit length is
+\[
+ E(\psi)=\Big\langle\frac12|\nabla\psi|^2+\frac12|y|^2|\psi|^2+\frac12|\psi|^2(U*|\psi|^2)+F(|\psi|^2)\Big\rangle ,
+\]
+where the bracket denotes the integral over $y$ and the average over $x$. The density is $n=\langle|\psi|^2\rangle$, in atoms per unit length. The interaction is given by its Fourier transform,
+\[
+ \widehat U(p,\xi)=4\pi\Big(a+a_d\Big(\frac{3\xi_2^2}{p^2+|\xi|^2}-1\Big)\Big),
+\]
+where $p$ is the wave number along the tube and $\xi$ the one across it. The number $a$ is the scattering length, which can be changed with a magnetic field. The number $a_d$ measures the strength of the magnetic forces, and for dysprosium 164 it is 130.8 Bohr radii. The last term comes from the quantum fluctuations. These were computed by Lee, Huang and Yang~\cite{LHY} for hard spheres, and by Lima and Pelster~\cite{LP} for magnetic atoms. We have
+\[
+ F(\rho)=\frac25\,\gamma\rho^{5/2},\qquad \gamma=\frac{128\sqrt\pi}3\,a^{5/2}\int_0^1Re\Big[\Big(1+\frac{a_d}a(3t^2-1)\Big)^{5/2}\Big]dt .
+\]
+When $a<a_d$ the interaction is attractive in some directions, and at high density this term is what prevents the collapse. The motion of the gas is given by the equation of Gross and Pitaevskii,
+\[
+ i\,\partial_t\psi=-\frac12\Delta\psi+\frac12|y|^2\psi+(U*|\psi|^2)\psi+F'(|\psi|^2)\psi .
+\]
+
+Our proofs use only a few properties of $U$ and $F$, and it is useful to have them in a list. The transverse variable can have dimension 0, 1 or 2. Dimension 0 is the gas on a line, where there is no $y$, no $\xi$ and no trap. We denote by $U_p$ the operator which multiplies the Fourier transform in the variable $y$ by $\widehat U(p,\cdot)$. We assume the following.
+
+\medskip
+(1) The function $\widehat U$ is real, bounded, and even in $p$ and in $\xi$. For $p\neq0$ it is smooth in $p$, and $p^j\partial_p^j\widehat U$ is bounded for $|p|\geq\delta$, for every $\delta>0$ and every $j$.
+
+(2) When $v(y)$ is bounded and square integrable, the operator $g\to vU_p(vg)$ on $L^2$ is norm continuous in $p$, also at $p=0$.
+
+(3) The function $t\to F(t^2)$ is of class $C^4$, with a Lipschitz fourth derivative, and $F(0)=0$.
+
+(4) $U$ and $F$ depend smoothly on a parameter $a$.
+\medskip
+
+For magnetic atoms (1) is clear from the formula. For (2), at $p=0$ we use $|\widehat U(p,\xi)-\widehat U(0,\xi)|\leq12\pi a_d\,p^2/(p^2+|\xi|^2)$, and the fact that the Fourier transform of $vg$ is bounded by a multiple of the norm of $g$. The difference of the 2 operators is then $O(p^2\log(1/p))$. We met the same logarithm in~\cite{LO}, where it bends the sound branch. Here it plays no role for the speeds, but it is the reason why we do not assume more than continuity at $p=0$. In (3) we have the function $|t|^5$ for dysprosium. The dependence on $a$ is smooth for $a<a_d$, which is always the case here.
+
+A stationary state is $\psi=e^{-i\mu t}R$, and we only consider functions $R>0$ which are periodic in $x$. Let us introduce the operators
+\[
+ L=-\frac12\Delta+\frac12|y|^2+U*R^2+F'(R^2)-\mu,\qquad M=L+2R\,U*(R\,\cdot\,)+2R^2F''(R^2).
+\]
+The equation for $R$ is $LR=0$. Since $R>0$, it follows that $L\geq0$, and on periodic functions the kernel of $L$ consists of the multiples of $R$. For a small perturbation $\psi=e^{-i\mu t}(R+\alpha+i\beta)$ the linear equations are $\partial_t\alpha=L\beta$ and $\partial_t\beta=-M\alpha$. So $L$ governs the phase and $M$ governs the density. For a wave with wave number $q$ along the tube, we use the operators
+\[
+ L_q=e^{-iqx}Le^{iqx},\qquad M_q=e^{-iqx}Me^{iqx}
+\]
+on periodic functions. The frequencies $\omega$ of the waves are given by the eigenvalues $z=\omega^2$ of the operator $L_qM_q$. These are real numbers. Indeed, if $z\neq0$ and $L_qM_qg=zg$, then $z\langle g,M_qg\rangle=\langle L_qM_qg,M_qg\rangle>0$ since $L_q\geq0$, and $\langle g,M_qg\rangle$ is real. We say that the state is stable if $z>0$ for all the waves, except for the zeros at $q=0$ which come from the symmetries. This is the case when $M_q>0$ for all $q$ which are not multiples of the wave number of the period. So for us stability is a property of the spectrum. We do not discuss the global minimum of the energy, which would need a comparison with states of a completely different form. We refer to~\cite{Ka} for the perturbation theory of such operators.
+
+\section{The cone of the roton}
+
+We denote by $X$ the domain of the operator $-\Delta+|y|^2$ on periodic functions, or on functions of $y$. Its elements are bounded functions. For the uniform gas the state is a function $R=u(y)$, positive and even, with $\int u^2=n$. We assume that it depends smoothly on $n$ and $a$, as an element of $X$. Let $e_0(n)$ be its energy per unit length, so that $\mu=e_0'(n)$, and let $A_0=e_0''(n)$. On functions of the form $e^{ipx}g(y)$ the operators $L$ and $M$ act on $g$ as
+\[
+ L(p)=L(0)+\frac{p^2}2,\qquad M(p)=L(p)+2u\,U_p(u\,\cdot\,)+2u^2F''(u^2) .
+\]
+Let $\lambda(p)$ be the lowest eigenvalue of $M(p)$, which depends also on $n$ and $a$. If $M(p)>0$ for all $p$, then the uniform gas is stable. We assume that $M(p)$ depends smoothly on $n$, $a$ and $p>0$, as an operator from $X$ to $L^2$. For dysprosium this follows from the assumptions on $u$, because the local term in $M(p)$ is a polynomial in $u$.
+
+For $p\to0$ we have a sound. By differentiating the equation $L(0)u=0$ with respect to $n$ we get $M(0)\partial_nu=A_0u$, and since $\langle u,\partial_nu\rangle=\frac12$, we obtain
+\[
+ \langle u,M(0)^{-1}u\rangle=\frac1{2A_0} .
+\]
+The operator $L(p)$ has the small eigenvalue $p^2/2$, with eigenvector $u$. It follows that the lowest frequency is $\omega=c_0p$ at the leading order, with $c_0^2=nA_0$, and this is the classical formula for the speed of sound.
+
+\begin{defi}\label{point}
+We say that the gas of density $n$ has a roton point at $a=a_c$, with wave number $k_0>0$, if at $a=a_c$ we have $\lambda(k_0)=0$, with $\lambda(p)>0$ for all the other values $p>0$, and $M(0)>0$. We also ask that the eigenvalue $\lambda(k_0)$ is simple, that $\lambda''(k_0)>0$, and that $\partial_a\lambda(k_0)>0$.
+\end{defi}
+
+The last condition says that the roton minimum goes down when $a$ decreases. We always have $\lambda'(k_0)=0$, because this is a minimum. By the implicit function theorem, for nearby densities there is a roton point too, and $a_c$ and $k_0$ are smooth functions of $n$. The curve $a=a_c(n)$ is the limit of the stability of the uniform gas. We denote by $w$ the solution of $M(k_0)w=0$, normalized by $\int w^2=n$. On a line $u=w=\sqrt n$. The next quantity compares the inertia of the pattern with the one on a line,
+\[
+ \tau=\frac{k_0^2}{2n}\int w\,L(k_0)^{-1}w .
+\]
+Since $L(k_0)\geq k_0^2/2$ we have $0<\tau\leq1$, and $\tau=1$ on a line. For dysprosium we will find that $\tau$ is between 0.95 and 0.99.
+
+\begin{prop}\label{cone}
+At a roton point the lowest frequency $\omega(p)$ satisfies $\omega(p)/|p-k_0|\to V$ when $p\to k_0$, where
+\[
+ V^2=\frac{k_0^2}{4\tau}\,\lambda''(k_0) .
+\]
+For $a>a_c$ close to $a_c$, the minimal frequency near $k_0$ is $\omega_r=k_0\sqrt{\lambda_{min}/2\tau}$ at the leading order, where $\lambda_{min}$ is the minimum of $\lambda$ near $k_0$.
+\end{prop}
+
+\begin{proof}
+For $p$ close to $k_0$ the operator $L(p)$ is invertible, and $\omega(p)^2$ is the minimum over $g$ of the quotient of $\langle g,M(p)g\rangle$ by $\langle g,L(p)^{-1}g\rangle$. Let $w_p$ be the lowest eigenvector of $M(p)$, with $\int w_p^2=n$, and let $K=\langle w_p,L(p)^{-1}w_p\rangle$. With $g=w_p$ we get the upper bound $\omega(p)^2\leq n\lambda(p)/K$. For the lower bound, the functions $g$ orthogonal to $w_p$ have a quotient which is bounded below by a positive constant, because $\lambda(p)$ is separated from the other eigenvalues. So we can take $g=w_p+h$ with $h$ orthogonal to $w_p$. Then
+\[
+ \langle g,M(p)g\rangle\geq n\lambda(p)+c\,\|h\|^2,\qquad \langle g,L(p)^{-1}g\rangle\leq K+C(\|h\|+\|h\|^2)
+\]
+with constants $c,C>0$. If the quotient is smaller than the upper bound, then $c\|h\|^2\leq C'\lambda(p)(\|h\|+\|h\|^2)$, so $\|h\|=O(\lambda(p))$. Therefore $\omega(p)^2=\frac{n\lambda(p)}K(1+O(\lambda(p)))$. For $p\to k_0$ and $a\to a_c$ we have $K\to2n\tau/k_0^2$. This gives $\omega(p)^2\sim\frac{k_0^2}{2\tau}\lambda(p)$, and both statements follow, by using $\lambda(p)\sim\frac12\lambda''(k_0)(p-k_0)^2$ at $a=a_c$.
+\end{proof}
+
+We compute $u$, $\lambda$ and the numbers $\tau$ and $V$ for dysprosium with the programs \texttt{transverse.py} and \texttt{birth.py}. The first one solves the equation for $u$ on a grid in the $y$ plane, by Newton's method, and builds the matrices of $M(p)$. The second one solves the 2 equations $\lambda=\lambda'=0$ for $a_c$ and $k_0$, and computes the derivatives of $\lambda$ with respect to $n$ and $a$ by differentiating the equation for $u$. The spectra in the first picture come from \texttt{spectrum.py}, with $k_0=2.136$ inverse micrometers.
+
+\section{The birth of the crystal}
+
+We look now for periodic states close to the uniform one, near a roton point. A crystal with period $l=2\pi/k$ is a function $R(x,y)$ of $\theta=kx$ and $y$. In the variable $\theta$ all functions have period $2\pi$, and $k$ enters only through the kinetic energy and through the multipliers $\widehat U(jk,\xi)$ with $j\in\mathbb Z$. By assumption (1) the derivatives of $\widehat U(jk,\xi)$ with respect to $k$ are bounded, uniformly in $j\neq0$. By assumption (3), the energy is a function of class $C^4$ on the space $X$, with Lipschitz fourth derivative.
+
+Let $w=w_{n,k,a}$ be the eigenvector of $M(k)$ for the eigenvalue $\lambda(k)$, normalized by $\int w^2=n$. It is a smooth function of the parameters, by the assumptions of Section 2 and because the eigenvalue is simple. Consider the functions of the form
+\[
+ \psi=(1+\sigma)u+2\eta w\cos\theta+\zeta ,
+\]
+with $\sigma,\eta$ real, and with $\zeta\in X$ complex. We ask that the real part of $\zeta$ is orthogonal to $u$, $w\cos\theta$ and $w\sin\theta$, and that the imaginary part is orthogonal to $u$. Every function close to $u$ can be written in this way, with $\eta\geq0$, after multiplication by a phase and after a translation. The number $\eta$ is the amplitude of the crystal. The density of $\psi$ is $n$ when $n(1+\sigma)^2+2n\eta^2+\langle|\zeta|^2\rangle=n$, and this determines $\sigma$.
+
+\begin{lem}\label{reduced}
+Let $(k,a)$ be close to $(k_0,a_c)$, and let $\eta$ be small. Among the functions $\psi$ of this form, with density $n$ and with $\zeta$ small, there is exactly one with minimal energy, and it is real and even. Its energy is
+\[
+ e_r(\eta)=e_0+2n\lambda(k)\,\eta^2+n\beta\eta^4+O(|\eta|^5),
+\]
+with a coefficient $\beta$ which depends on $n,k,a$ in a continuous way. The function $e_r$ is of class $C^4$ in all the variables, with Lipschitz fourth derivatives, and it is even in $\eta$.
+\end{lem}
+
+\begin{proof}
+At $\psi=u$ the second derivative of the energy, on the functions with density $n$, is given by the quadratic form $2\langle g,Mg\rangle+2\langle h,Lh\rangle$, where $g$ and $h$ are the real and the imaginary part, and where $M$ and $L$ are the operators of the uniform gas. On $e^{ij\theta}g(y)$ the first one acts as $M(jk)$. By Definition~\ref{point} it is bounded below by a positive constant on the functions $\zeta$, because the harmonic $j=0$ gives $M(0)>0$, the harmonics $\pm1$ give $M(k)$ on the orthogonal of $w$, and for the others we have $\lambda(jk)>0$. The operator $L$ has a gap above its lowest eigenvector $u$. So the second derivative is an isomorphism from the space of the $\zeta$ in $X$ to the corresponding space in $L^2$, and $\zeta$ is given by the implicit function theorem, as a function of class $C^3$ of $\eta,n,k,a$ with values in $X$. By uniqueness $\zeta$ is equal to its complex conjugate, and to its image by $\theta\to-\theta$. By minimality the derivatives of $e_r$ are the partial derivatives of the energy, so $e_r$ is of class $C^4$. The translation by half a period changes $\eta$ into $-\eta$, and the energy is the same. Finally, the coefficient of $\eta^2$ is $\langle2w\cos\theta,M\,2w\cos\theta\rangle=2n\lambda(k)$.
+\end{proof}
+
+We say that the birth at the roton point is \emph{continuous} if $\beta>0$ there. This is a local notion, for crystals with a fixed density.
+
+\begin{thm}\label{birth}
+Suppose that $\beta>0$. For $(k,a)$ close to $(k_0,a_c)$ with $\lambda(k)<0$, there is a crystal $R=u+2\eta w\cos kx+O(\eta^2)$ with density $n$ and period $2\pi/k$, where
+\[
+ \eta^2=-\frac{\lambda(k)}\beta\,(1+o(1)) .
+\]
+Its energy is $e_0-n\lambda(k)^2/\beta$ at the leading order. This is the smallest energy among the periodic functions with this period and density which are close to $u$, and up to a phase and to a translation $R$ is the only one with this property.
+\end{thm}
+
+\begin{proof}
+We have $\partial_\eta e_r=4n\eta\,(\lambda(k)+\beta\eta^2+O(|\eta|^3))$. So for $\lambda(k)<0$ there is a single critical point with $\eta>0$, and it is a minimum. By Lemma~\ref{reduced} this gives the minimal energy among all the functions close to $u$, which are complex and not necessarily even. The function $R$ is real and it satisfies the equation $LR=0$, where $L$ is now the operator of $R$. This operator is close to the one of $u$, so its lowest eigenvalue is simple and close to 0, and all the others are larger than a positive constant. Therefore $R$ is the lowest eigenvector, and $R>0$.
+\end{proof}
+
+When $\beta<0$, there are periodic states with an energy smaller than $e_0$ already for $a>a_c$. So in this case the transition happens before $a_c$, and it is discontinuous.
+
+In practice we need a formula for $\beta$. Let us use the notations $W_jg=U_{jk_0}g+F''(u^2)g$ for $j=0,1,2$, and
+\begin{align*}
+ s&=4w\,W_1(uw)+4F'''(u^2)u^3w^2,\\
+ h_0&=2u\,W_0(w^2)+s,\qquad h_2=2u\,W_2(w^2)+s .
+\end{align*}
+These are functions of $y$, and for the next formula the brackets are integrals over $y$.
+
+\begin{prop}\label{beta}
+At a roton point we have
+\begin{align*}
+ n\beta&=2\langle w^2,W_0w^2\rangle+\langle w^2,W_2w^2\rangle+12\langle F'''(u^2)u^2,w^4\rangle+4\langle F''''(u^2)u^4,w^4\rangle\\
+ &\quad+\min_z\big(\langle z,M(0)z\rangle+2\langle h_0,z\rangle\big)-\frac12\langle h_2,M(2k_0)^{-1}h_2\rangle ,
+\end{align*}
+where the minimum is over the functions $z(y)$ with $\langle u,z\rangle=-n$.
+\end{prop}
+
+\begin{proof}
+We write $R=u+\eta v_1+\eta^2v_2+O(\eta^3)$ with $v_1=2w\cos\theta$. The condition on the density gives $\langle u,v_2\rangle=-n$. Since $Mv_1=0$, the terms with $v_2$ of order 4 in the energy are $\langle v_2,Mv_2\rangle+2\langle h,v_2\rangle$, with $h=uW(v_1^2)+2v_1W(uv_1)+2F'''(u^2)u^3v_1^2$. Here $W$ acts as $W_j$ on the harmonic $j$. We have $v_1^2=2w^2(1+\cos2\theta)$, so that $h=h_0+h_2\cos2\theta$. The terms without $v_2$ are
+\[
+ \frac12\langle v_1^2,Wv_1^2\rangle+2\langle F'''(u^2)u^2,v_1^4\rangle+\frac23\langle F''''(u^2)u^4,v_1^4\rangle ,
+\]
+and the average of $v_1^4$ over $\theta$ is $6w^4$. This is the first line of the formula. It remains to minimize over $v_2=z+2z_2\cos2\theta$. The part with $z_2$ is $2\langle z_2,M(2k_0)z_2\rangle+2\langle h_2,z_2\rangle$, and its minimum is the last term.
+\end{proof}
+
+The minimum over $z$ is attained at a combination of $M(0)^{-1}h_0$ and $M(0)^{-1}u$, so only linear equations have to be solved. The program \texttt{birth.py} does this for dysprosium.
+
+Let $e(n,k,a)$ be the energy of the crystal of Theorem~\ref{birth}. We also want to choose the period in the best way, that is, to minimize $e$ over $k$ close to $k_0$. In what follows we write $\partial_n\lambda$ for the derivative of $\lambda(k)$ with respect to $n$ at fixed $k$ and $a$.
+
+\begin{thm}\label{second}
+Suppose that $\beta>0$. For $a<a_c$ close to $a_c$ there is a single locally best period near $2\pi/k_0$. When $a\to a_c$, along the crystals with the best period, we have
+\[
+ \partial_n^2e\to A_+=A_0-\frac{2n(\partial_n\lambda)^2}\beta ,\qquad \partial_k^2e=2n\lambda''(k_0)\,\eta^2(1+o(1)),\qquad \partial_n\partial_ke=O(\eta^2),
+\]
+where $\partial_n\lambda$ and $\beta$ are computed at the roton point.
+\end{thm}
+
+\begin{proof}
+Let $t=\eta^2$. The function $g=\partial_\eta e_r/4n\eta$ is of class $C^2$ and even in $\eta$, so it is of class $C^1$ in $t$ and in the other variables, with $g=\lambda(k)+\beta t+o(t)$. By the implicit function theorem, the solution $t$ of $g=0$ is a function of class $C^1$ of $n,k,a$ up to the boundary $\lambda(k)=0$, with $\partial t=-\partial\lambda/\beta+o(1)$ for the 3 derivatives.
+
+We have $\partial_ke=\partial_ke_r$ at the minimum, and the same for $\partial_n$. Hence
+\[
+ \partial_n^2e=\partial_n^2e_r+\partial_t(\partial_ne_r)\,\partial_nt\ \to\ A_0+2n\,\partial_n\lambda\cdot\Big(-\frac{\partial_n\lambda}\beta\Big),
+\]
+which is the first formula. The number $e_0$ does not depend on $k$, so $\partial_ke=2n\lambda'(k)t+O(t^2)$. For the best period we get $\lambda'(k)=O(t)$, and since $a_c-a=O(t)$, also $k-k_0=O(t)$. Differentiating the equation $g=0$ we also get $\partial_kt=O(t)$ there. Therefore
+\[
+ \partial_k^2e=2n\lambda''(k)t+o(t)+\partial_t(\partial_ke_r)\,\partial_kt=2n\lambda''(k)t+o(t),
+\]
+and similarly $\partial_n\partial_ke=O(t)$. In particular every critical point of $e$ in $k$ is a strict minimum, so there is only one. It exists because $\partial_ke$ has the sign of $\lambda'(k)$ when $|\lambda'(k)|$ is larger than a multiple of $t$.
+\end{proof}
+
+So for a weak crystal the second derivative in $k$ is small, because the crystal is soft, while the second derivative in $n$ has a jump. These are the 2 facts behind Theorems~\ref{A} and~\ref{B}.
+
+The next picture shows the crystals of dysprosium for $n=1500$, computed with the program \texttt{crystal.py}. We have the density along the tube, integrated over $y$ and divided by $n$, when $a$ is smaller than $a_c$ by 0.1, 1 and 4 Bohr radii. In one period there are about 4400 atoms, so the word crystal should not suggest one atom per site.
+
+\begin{center}
+\begin{tikzpicture}[x=3.9cm,y=1.02cm,>=stealth,font=\small]
+\draw[->] (-1.5,0)--(1.62,0) node[right] {$x/l$};
+\draw[->] (-1.5,0)--(-1.5,3.85) node[right] {density};
+\foreach \x in {-1,0,1} \draw (\x,.06)--(\x,-.06) node[below] {$\x$};
+\foreach \y in {1,2,3} \draw (-1.485,\y)--(-1.515,\y) node[left] {$\y$};
+\draw[black!50,thick] plot coordinates {(-1.5,0.762) (-1.475,0.765) (-1.45,0.772) (-1.425,0.783) (-1.4,0.799) (-1.375,0.82) (-1.35,0.845) (-1.325,0.874) (-1.3,0.907) (-1.275,0.943) (-1.25,0.982) (-1.225,1.022) (-1.2,1.063) (-1.175,1.104) (-1.15,1.143) (-1.125,1.18) (-1.1,1.212) (-1.075,1.239) (-1.05,1.258) (-1.025,1.271) (-1,1.275) (-0.975,1.271) (-0.95,1.258) (-0.925,1.239) (-0.9,1.212) (-0.875,1.18) (-0.85,1.143) (-0.825,1.104) (-0.8,1.063) (-0.775,1.022) (-0.75,0.982) (-0.725,0.943) (-0.7,0.907) (-0.675,0.874) (-0.65,0.845) (-0.625,0.82) (-0.6,0.799) (-0.575,0.783) (-0.55,0.772) (-0.525,0.765) (-0.5,0.762) (-0.475,0.765) (-0.45,0.772) (-0.425,0.783) (-0.4,0.799) (-0.375,0.82) (-0.35,0.845) (-0.325,0.874) (-0.3,0.907) (-0.275,0.943) (-0.25,0.982) (-0.225,1.022) (-0.2,1.063) (-0.175,1.104) (-0.15,1.143) (-0.125,1.18) (-0.1,1.212) (-0.075,1.239) (-0.05,1.258) (-0.025,1.271) (0,1.275) (0.025,1.271) (0.05,1.258) (0.075,1.239) (0.1,1.212) (0.125,1.18) (0.15,1.143) (0.175,1.104) (0.2,1.063) (0.225,1.022) (0.25,0.982) (0.275,0.943) (0.3,0.907) (0.325,0.874) (0.35,0.845) (0.375,0.82) (0.4,0.799) (0.425,0.783) (0.45,0.772) (0.475,0.765) (0.5,0.762) (0.525,0.765) (0.55,0.772) (0.575,0.783) (0.6,0.799) (0.625,0.82) (0.65,0.845) (0.675,0.874) (0.7,0.907) (0.725,0.943) (0.75,0.982) (0.775,1.022) (0.8,1.063) (0.825,1.104) (0.85,1.143) (0.875,1.18) (0.9,1.212) (0.925,1.239) (0.95,1.258) (0.975,1.271) (1,1.275) (1.025,1.271) (1.05,1.258) (1.075,1.239) (1.1,1.212) (1.125,1.18) (1.15,1.143) (1.175,1.104) (1.2,1.063) (1.225,1.022) (1.25,0.982) (1.275,0.943) (1.3,0.907) (1.325,0.874) (1.35,0.845) (1.375,0.82) (1.4,0.799) (1.425,0.783) (1.45,0.772) (1.475,0.765) (1.5,0.762)};
+\draw[blue,thick] plot coordinates {(-1.5,0.368) (-1.475,0.371) (-1.45,0.382) (-1.425,0.399) (-1.4,0.424) (-1.375,0.459) (-1.35,0.504) (-1.325,0.56) (-1.3,0.63) (-1.275,0.715) (-1.25,0.817) (-1.225,0.935) (-1.2,1.07) (-1.175,1.219) (-1.15,1.376) (-1.125,1.535) (-1.1,1.686) (-1.075,1.818) (-1.05,1.921) (-1.025,1.988) (-1,2.01) (-0.975,1.988) (-0.95,1.921) (-0.925,1.818) (-0.9,1.686) (-0.875,1.535) (-0.85,1.376) (-0.825,1.219) (-0.8,1.07) (-0.775,0.935) (-0.75,0.817) (-0.725,0.715) (-0.7,0.63) (-0.675,0.56) (-0.65,0.504) (-0.625,0.459) (-0.6,0.424) (-0.575,0.399) (-0.55,0.382) (-0.525,0.371) (-0.5,0.368) (-0.475,0.371) (-0.45,0.382) (-0.425,0.399) (-0.4,0.424) (-0.375,0.459) (-0.35,0.504) (-0.325,0.56) (-0.3,0.63) (-0.275,0.715) (-0.25,0.817) (-0.225,0.935) (-0.2,1.07) (-0.175,1.219) (-0.15,1.376) (-0.125,1.535) (-0.1,1.686) (-0.075,1.818) (-0.05,1.921) (-0.025,1.988) (0,2.01) (0.025,1.988) (0.05,1.921) (0.075,1.818) (0.1,1.686) (0.125,1.535) (0.15,1.376) (0.175,1.219) (0.2,1.07) (0.225,0.935) (0.25,0.817) (0.275,0.715) (0.3,0.63) (0.325,0.56) (0.35,0.504) (0.375,0.459) (0.4,0.424) (0.425,0.399) (0.45,0.382) (0.475,0.371) (0.5,0.368) (0.525,0.371) (0.55,0.382) (0.575,0.399) (0.6,0.424) (0.625,0.459) (0.65,0.504) (0.675,0.56) (0.7,0.63) (0.725,0.715) (0.75,0.817) (0.775,0.935) (0.8,1.07) (0.825,1.219) (0.85,1.376) (0.875,1.535) (0.9,1.686) (0.925,1.818) (0.95,1.921) (0.975,1.988) (1,2.01) (1.025,1.988) (1.05,1.921) (1.075,1.818) (1.1,1.686) (1.125,1.535) (1.15,1.376) (1.175,1.219) (1.2,1.07) (1.225,0.935) (1.25,0.817) (1.275,0.715) (1.3,0.63) (1.325,0.56) (1.35,0.504) (1.375,0.459) (1.4,0.424) (1.425,0.399) (1.45,0.382) (1.475,0.371) (1.5,0.368)};
+\draw[magenta,very thick] plot coordinates {(-1.5,0.067) (-1.475,0.068) (-1.45,0.071) (-1.425,0.078) (-1.4,0.087) (-1.375,0.102) (-1.35,0.122) (-1.325,0.152) (-1.3,0.195) (-1.275,0.257) (-1.25,0.349) (-1.225,0.482) (-1.2,0.673) (-1.175,0.94) (-1.15,1.297) (-1.125,1.739) (-1.1,2.237) (-1.075,2.735) (-1.05,3.161) (-1.025,3.447) (-1,3.548) (-0.975,3.447) (-0.95,3.161) (-0.925,2.735) (-0.9,2.237) (-0.875,1.739) (-0.85,1.297) (-0.825,0.94) (-0.8,0.673) (-0.775,0.482) (-0.75,0.349) (-0.725,0.257) (-0.7,0.195) (-0.675,0.152) (-0.65,0.122) (-0.625,0.102) (-0.6,0.087) (-0.575,0.078) (-0.55,0.071) (-0.525,0.068) (-0.5,0.067) (-0.475,0.068) (-0.45,0.071) (-0.425,0.078) (-0.4,0.087) (-0.375,0.102) (-0.35,0.122) (-0.325,0.152) (-0.3,0.195) (-0.275,0.257) (-0.25,0.349) (-0.225,0.482) (-0.2,0.673) (-0.175,0.94) (-0.15,1.297) (-0.125,1.739) (-0.1,2.237) (-0.075,2.735) (-0.05,3.161) (-0.025,3.447) (0,3.548) (0.025,3.447) (0.05,3.161) (0.075,2.735) (0.1,2.237) (0.125,1.739) (0.15,1.297) (0.175,0.94) (0.2,0.673) (0.225,0.482) (0.25,0.349) (0.275,0.257) (0.3,0.195) (0.325,0.152) (0.35,0.122) (0.375,0.102) (0.4,0.087) (0.425,0.078) (0.45,0.071) (0.475,0.068) (0.5,0.067) (0.525,0.068) (0.55,0.071) (0.575,0.078) (0.6,0.087) (0.625,0.102) (0.65,0.122) (0.675,0.152) (0.7,0.195) (0.725,0.257) (0.75,0.349) (0.775,0.482) (0.8,0.673) (0.825,0.94) (0.85,1.297) (0.875,1.739) (0.9,2.237) (0.925,2.735) (0.95,3.161) (0.975,3.447) (1,3.548) (1.025,3.447) (1.05,3.161) (1.075,2.735) (1.1,2.237) (1.125,1.739) (1.15,1.297) (1.175,0.94) (1.2,0.673) (1.225,0.482) (1.25,0.349) (1.275,0.257) (1.3,0.195) (1.325,0.152) (1.35,0.122) (1.375,0.102) (1.4,0.087) (1.425,0.078) (1.45,0.071) (1.475,0.068) (1.5,0.067)};
+\node[magenta] at (.26,2.75) {$a_c-4$}; \node[blue] at (.5,1.55) {$a_c-1$}; \draw[blue!60] (.42,1.4)--(.24,1.1); \node[black!60] at (-.5,1.55) {$a_c-0.1$}; \draw[black!40] (-.5,1.38)--(-.5,.84);
+\end{tikzpicture}
+\end{center}
+
+\section{The equation of the sounds}
+
+In this section $R$ is an arbitrary crystal, not necessarily a weak one. It is a periodic function $R>0$, even in $x$, with $LR=0$ and with period $l=2\pi/k$. By translation invariance we have $M\partial_xR=0$. We assume that on periodic functions the kernel of $M$ consists only of the multiples of $\partial_xR$, and that the crystal belongs to a smooth family depending on $n$ and $k$, with energy $e(n,k)$. The operator $L^{-1}$ is defined on the orthogonal of $R$, and $M^{-1}$ on the orthogonal of $\partial_xR$.
+
+Let us define the 4 numbers. The 3 stiffnesses are
+\[
+ A=\partial_n^2e,\qquad B=-k\,\partial_n\partial_ke,\qquad D=k^2\,\partial_k^2e .
+\]
+In terms of the period $l$ we have $B=l\,\partial_n\partial_le$, and $D=l^2\partial_l^2e$ when the period is the best one. The fourth number is the normal density
+\[
+ n_n=2\,\langle\partial_xR,L^{-1}\partial_xR\rangle .
+\]
+This makes sense because $\partial_xR$ is orthogonal to $R$. The superfluid fraction is $f=1-n_n/n$.
+
+\begin{prop}\label{leggett}
+We have $0<f<1$, and
+\[
+ fn=\min_\chi\big\langle R^2\,|e_x+\nabla\chi|^2\big\rangle ,
+\]
+where the minimum is over the real functions $\chi$ with the period of the crystal, and $e_x$ is the unit vector along the tube.
+\end{prop}
+
+\begin{proof}
+For $g=R\chi$ we have $\langle g,Lg\rangle=\frac12\langle R^2|\nabla\chi|^2\rangle$, because $LR=0$. Then $\frac{n_n}2$ is the maximum over $\chi$ of
+\[
+ 2\langle\partial_xR,R\chi\rangle-\langle R\chi,LR\chi\rangle=-\langle R^2\partial_x\chi\rangle-\frac12\langle R^2|\nabla\chi|^2\rangle ,
+\]
+and $n-n_n$ is the minimum of $\langle R^2\rangle+2\langle R^2\partial_x\chi\rangle+\langle R^2|\nabla\chi|^2\rangle$. This is the formula. For every $y$ the average over $x$ of $1+\partial_x\chi$ is 1, so by the inequality of Cauchy and Schwarz the minimum is at least $\int\langle R^{-2}\rangle_x^{-1}dy>0$, where $\langle\cdot\rangle_x$ is the average over $x$. We have $f<1$ because $\partial_xR\neq0$.
+\end{proof}
+
+This is the point of view of Leggett~\cite{Le}, see also~\cite{ABJ} for a mathematical study. When the superfluid flows slowly along the tube, its phase adapts to the crystal, and $fn$ measures the energy of the flow. On a line the minimum is $1/\langle R^{-2}\rangle$. We can now state the equation for the sounds.
+
+\begin{thm}\label{sound}
+Suppose that $A\neq0$, $D>0$ and $AD\neq B^2$. For $q$ small, exactly $2$ eigenvalues $\omega^2$ of $L_qM_q$, counted with multiplicity, are close to $0$. When $q\to0$ the numbers $\omega^2/q^2$ converge to the $2$ solutions $c^2$ of the equation
+\[
+ c^4-\Big(nA-2B+\frac D{n_n}\Big)c^2+\frac{n-n_n}{n_n}\,(AD-B^2)=0 ,
+\]
+and these solutions are real.
+\end{thm}
+
+This equation is known from the hydrodynamics of supersolids, which starts with~\cite{AL}, see~\cite{HZ} for a recent account. For the equation of Gross and Pitaevskii, effective models were derived by Josserand, Pomeau and Rica~\cite{JPR}, and the equation above is in~\cite{PBB}, where it is compared with the numerical spectrum. For systems with only local interactions there are general theorems which relate the spectrum near 0 to modulation equations, see Benzoni-Gavage, Noble and Rodrigues~\cite{BNR}. Here is a direct proof.
+
+\begin{proof}
+A frequency $\omega\neq0$ with a pair of functions $M_q\alpha=\omega\beta$, $L_q\beta=\omega\alpha$ is the same thing as a vector in the kernel of the operator
+\[
+ T(q,\omega)(\alpha,\beta)=(M_q\alpha-\omega\beta,\ L_q\beta-\omega\alpha).
+\]
+At $q=\omega=0$ the kernel is spanned by $e_1=(\partial_xR,0)$ and $e_2=(0,R)$. Let $P$ be the projection on this kernel, and $Q=1-P$. By assumption (2) the operators $M_q$ are continuous in $q$, so for small $q,\omega$ the operator $QTQ$ is invertible on the image of $Q$, and $T$ has a kernel exactly when the matrix
+\[
+ S=PTP-PTQ(QTQ)^{-1}QTP
+\]
+of size 2 has determinant 0. We write $S_{ij}=\langle Se_j,e_i\rangle$, without normalizing the vectors. We compute $S$ for $\omega$ real, up to terms of order smaller than $q^2+\omega^2$. The entries are holomorphic in $\omega$, so the same formulas hold for complex $\omega$. For this we only need $QTe_1$ and $QTe_2$ at the first order, and we can replace $(QTQ)^{-1}$ by the operator $(\alpha,\beta)\to(M^{-1}\alpha,L^{-1}\beta)$.
+
+\emph{The entry $S_{22}$.} We have $L_qR=-iq\,\partial_xR+\frac{q^2}2R$, so
+\[
+ S_{22}=\frac{q^2}2n-q^2\langle\partial_xR,L^{-1}\partial_xR\rangle-\omega^2\langle R,M^{-1}R\rangle=\frac12\Big(q^2(n-n_n)-\omega^2\,\partial_\mu n\Big).
+\]
+For the last term we have used that the derivative of $LR=0$ with respect to $\mu$, at fixed $k$, is $M\partial_\mu R=R$.
+
+\emph{The entry $S_{11}$.} Let $M_q\partial_xR=qg_1+q^2g_2+o(q^2)$. The function $R\,\partial_xR$ has no harmonic $j=0$, so here only the values of $\widehat U$ near $jk$ with $j\neq0$ play a role, where we have smoothness. We write $R(x,y)=\rho(kx,y)$, and we denote by $\partial_k\rho$ the derivative at fixed $\mu$. Then
+\[
+ g_1=-i\,\partial_x^2R+iR\sum_{j\neq0}jk\,(\partial_p\widehat U)(jk)\,d_j ,
+\]
+where $d_j$ are the harmonics of $R^2$. Here the products are in the variable $\xi$. This is $ik$ times the derivative with respect to $k$ of the equation $LR=0$, taken at fixed $\rho$. Hence $g_1=-ik\,M\partial_k\rho$. In the same way, if $E(\rho,k)$ is the energy as a function of $\rho$ and $k$, then $\langle\partial_xR,g_2\rangle=\frac{k^2}2\partial_k^2E$. Let $\Omega(\mu,k)$ be the value of $E-\mu n$ for the crystal with parameters $\mu,k$. Then $\partial_k^2\Omega=\partial_k^2E-2\langle\partial_k\rho,M\partial_k\rho\rangle$, and we obtain
+\[
+ S_{11}=q^2\langle\partial_xR,g_2\rangle-q^2\langle g_1,M^{-1}g_1\rangle-\omega^2\langle\partial_xR,L^{-1}\partial_xR\rangle=\frac12\Big(q^2k^2\,\partial_k^2\Omega-\omega^2n_n\Big).
+\]
+
+\emph{The entry $S_{12}$.} The 2 products are $\langle qg_1,-\omega M^{-1}R\rangle=i\omega qk\langle\partial_k\rho,R\rangle=\frac i2\omega qk\,\partial_kn$, where the derivative of $n$ is at fixed $\mu$, and $\langle-\omega\partial_xR,-iqL^{-1}\partial_xR\rangle=-\frac i2\omega qn_n$. So
+\[
+ S_{12}S_{21}=\frac14\,\omega^2q^2\,(k\,\partial_kn-n_n)^2 .
+\]
+
+\emph{The determinant.} With $\omega=cq$, the leading term of $4\det S/q^4$ is
+\[
+ (k^2\partial_k^2\Omega-c^2n_n)(n-n_n-c^2\partial_\mu n)-c^2(k\,\partial_kn-n_n)^2 .
+\]
+Passing from $\Omega(\mu,k)$ to $e(n,k)$ we have $\partial_\mu n=1/A$, $k\,\partial_kn=B/A$ and $k^2\partial_k^2\Omega=D-B^2/A$. We multiply by $A/n_n$, and we get the polynomial $P(c^2)$ in the statement. The convergence is uniform for $c$ in a bounded set. For $|\omega|\geq C|q|$ with $C$ large and $\omega$ small, the matrix $S$ is $-\frac{\omega^2}2$ times a small perturbation of the diagonal matrix with entries $n_n$ and $1/A$, so it is invertible. The change of sign of the second component changes $\omega$ into $-\omega$, so the determinant is an even function of $\omega$. By the theorem of Rouch\'e, for small $q$ there are exactly 2 solutions $\omega^2$ near 0, and $\omega^2/q^2$ converges to the roots of $P$. The numbers $\omega^2$ are real, and so are the roots.
+\end{proof}
+
+We tested this theorem for crystals on a line with the program \texttt{line.py}, which computes the 4 numbers and also, independently, the spectrum of $L_qM_q$. The slopes at $q=0.001$ agree with the solutions of the equation in 5 digits, and in 3 digits for the weakest crystals, where the gap is small. In the tube a similar test was made with \texttt{branches.py}, see Section 8.
+
+\section{The order of the speeds}
+
+The equation of Theorem~\ref{sound} has a better form. Let us introduce the speed $c_\kappa$ given by the compressibility and the speed $c_l$ of the lattice,
+\[
+ c_\kappa^2=n\Big(A-\frac{B^2}D\Big),\qquad c_l^2=\frac D{n_n} .
+\]
+If the crystal has the best period, then $A-B^2/D$ is the second derivative in $n$ of the energy $\min_ke(n,k)$. So $c_\kappa^2$ is the derivative of the pressure with respect to the density, when the crystal can choose its period. The number $c_l$ would be the speed of a wave where only the normal part moves, with inertia $n_n$ and stiffness $D$. A crystal is stable under slow deformations when $D>0$ and $AD>B^2$, and we assume this.
+
+Let $N=nl$ be the number of atoms per period. The crystal with the best period satisfies $\partial_ke(n,k)=0$, and we differentiate this equation. It follows that
+\[
+ \nu=\frac{d\log N}{d\log n}=1-\frac{d\log k}{d\log n}=1-\frac{nB}D .
+\]
+In a crystal of classical particles, with one particle per site, we would have $\nu=0$. In a supersolid the atoms are free to move from one site to another, and $\nu$ can have any value. If the period does not depend on the density, then $\nu=1$.
+
+\begin{thm}\label{order}
+For a crystal which is stable under slow deformations, the $2$ speeds of sound $c_1\geq c_2$ are the positive solutions of
+\[
+ (c^2-c_\kappa^2)(c^2-fc_l^2)=(1-f)\,\nu^2c_l^2\,c^2 ,
+\]
+where $\nu=1-nB/D$. In particular $c_1c_2=\sqrt f\,c_\kappa c_l$ and
+\[
+ (c_1^2-c_\kappa^2)(c_\kappa^2-c_2^2)=(1-f)\,\nu^2c_\kappa^2c_l^2 ,
+\]
+so both $c_\kappa$ and $\sqrt f\,c_l$ are in the interval $[c_2,c_1]$. For $\nu\neq0$ they are in its interior, and for $\nu=0$ they are equal to the $2$ speeds. We have $c_1=c_2$ exactly when $\nu=0$ and $c_\kappa=\sqrt f\,c_l$.
+\end{thm}
+
+\begin{proof}
+We have $n_n=(1-f)n$, so $D=(1-f)nc_l^2$ and $B=(1-\nu)(1-f)c_l^2$. Then $nA=c_\kappa^2+nB^2/D=c_\kappa^2+(1-\nu)^2(1-f)c_l^2$, and
+\[
+ nA-2B+\frac D{n_n}=c_\kappa^2+\big((1-\nu)^2(1-f)-2(1-\nu)(1-f)+1\big)c_l^2=c_\kappa^2+fc_l^2+(1-f)\nu^2c_l^2 .
+\]
+The last coefficient is $\frac f{1-f}(AD-B^2)=\frac f{1-f}\cdot\frac{c_\kappa^2D}n=f\,c_\kappa^2c_l^2$. This proves the equation. The product of the solutions $c^2$ is $fc_\kappa^2c_l^2$. Let $P(c^2)$ be the difference of the 2 sides. At $c^2=c_\kappa^2$ it is equal to $-(1-f)\nu^2c_\kappa^2c_l^2\leq0$, and it is also equal to $(c_\kappa^2-c_1^2)(c_\kappa^2-c_2^2)$, so we get the second identity. The same argument works for $c^2=fc_l^2$, and the values are negative when $\nu\neq0$. If $c_1=c_2$ then both $c_\kappa$ and $\sqrt fc_l$ are equal to this number, so $\nu=0$.
+\end{proof}
+
+This proves Theorem~\ref{C}. The 4 quantities $c_\kappa,c_l,f,\nu$ have a direct meaning, and they determine the 2 speeds. In the other direction, if we measure $c_1$, $c_2$ and $c_\kappa$, then we know $\sqrt fc_l$. When the number of atoms per period is constant, the 2 speeds are $c_\kappa$ and $\sqrt fc_l$. Otherwise they repel each other, so the larger one is pushed up, and the smaller one is pushed down.
+
+\begin{center}
+\begin{tikzpicture}[x=2.35cm,y=3.3cm,>=stealth,font=\small]
+\begin{scope}[shift={(-88.2,0)}]
+\draw[->] (88.2,.25)--(92.75,.25) node[right] {$a$};
+\draw[->] (88.2,.25)--(88.2,1.5) node[right] {speed (mm/s)};
+\foreach \x in {89,90,91,92} \draw (\x,.27)--(\x,.23) node[below] {$\x$};
+\foreach \y in {0.5,1} \draw (88.225,\y)--(88.175,\y) node[left] {$\y$};
+\draw[magenta,very thick] plot coordinates {(92.3232,1.203) (92.3129,1.204) (92.2829,1.206) (92.2229,1.211) (92.1229,1.218) (91.9729,1.229) (91.8229,1.238) (91.5729,1.253) (91.3229,1.266) (90.9729,1.282) (90.6229,1.296) (90.3229,1.306) (89.8229,1.322) (89.3229,1.334) (88.8229,1.344) (88.3229,1.352)}; \draw[blue,very thick] plot coordinates {(92.3232,0.718) (92.3129,0.717) (92.2829,0.713) (92.2229,0.704) (92.1229,0.691) (91.9729,0.672) (91.8229,0.654) (91.5729,0.626) (91.3229,0.599) (90.9729,0.564) (90.6229,0.531) (90.3229,0.503) (89.8229,0.46) (89.3229,0.42) (88.8229,0.381) (88.3229,0.345)};
+\draw[brown,thick,dashed] plot coordinates {(92.3232,1.203) (92.3129,1.203) (92.2829,1.203) (92.2229,1.203) (92.1229,1.203) (91.9729,1.203) (91.8229,1.203) (91.5729,1.202) (91.3229,1.201) (90.9729,1.2) (90.6229,1.199) (90.3229,1.198) (89.8229,1.196) (89.3229,1.193) (88.8229,1.19) (88.3229,1.188)}; \draw[brown,thick] plot coordinates {(92.3232,0.718) (92.3129,0.717) (92.2829,0.715) (92.2229,0.709) (92.1229,0.7) (91.9729,0.687) (91.8229,0.674) (91.5729,0.652) (91.3229,0.631) (90.9729,0.602) (90.6229,0.573) (90.3229,0.549) (89.8229,0.509) (89.3229,0.469) (88.8229,0.43) (88.3229,0.393)};
+\node[magenta] at (89.2,1.41) {$c_1$}; \node[brown] at (89.2,1.12) {$c_\kappa$}; \node[brown] at (90.6,.71) {$\sqrt f\,c_l$}; \node[blue] at (90.6,.44) {$c_2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+The picture shows the 4 speeds for dysprosium at $n=2500$, where $a_c=92.323$ Bohr radii. The compressibility changes very little inside the supersolid phase. The slow sound follows $\sqrt fc_l$, and it slows down because the superfluid fraction decreases. We checked the identities of the theorem on a line with \texttt{order.py}, where $\nu$ is computed in 2 ways, from the stiffnesses and from the best periods at 2 nearby densities.
+
+\section{The birth of the second sound}
+
+We can now follow the 2 speeds when $a\to a_c$. The normal density tends to 0, and so do the stiffnesses $B$ and $D$. In the equation of Theorem~\ref{sound} the coefficients have limits, because $D$ and $n_n$ tend to 0 at the same rate.
+
+\begin{thm}\label{limits}
+Consider a roton point with $\beta>0$, and suppose that $A_+\neq0$. For the crystals with the locally best period, when $a\to a_c$, we have
+\[
+ 1-f=8\tau\eta^2(1+o(1)),\qquad c_l\to V,\qquad c_\kappa^2\to c_+^2,\qquad\mbox{where } c_+^2=nA_+ .
+\]
+The $2$ solutions $c^2$ of the equation of the sounds tend to $V^2$ and to $c_+^2$. For $c_+^2>0$ these are the squares of the $2$ speeds of sound.
+\end{thm}
+
+\begin{proof}
+First we check the assumptions of Section 4. The operator $M$ of a weak crystal is close to the one of the uniform gas, whose kernel on periodic functions is spanned by $w\cos\theta$ and $w\sin\theta$. The function $\partial_xR$ is always in the kernel of $M$, and we will see in Lemma~\ref{matrix} that the other small eigenvalue has the sign of $A_+$. So it is not 0.
+
+By Theorem~\ref{birth} we have $\partial_xR=-2\eta k\,w\sin kx+O(\eta^2)$. On the orthogonal of $R$ the operator $L^{-1}$ is bounded, uniformly in $\eta$, and it converges to the inverse of the operator of the uniform gas. Therefore
+\[
+ n_n=2\langle\partial_xR,L^{-1}\partial_xR\rangle=4\eta^2k_0^2\int w\,L(k_0)^{-1}w+o(\eta^2)=8n\tau\eta^2(1+o(1)),
+\]
+which is the first statement. By Theorem~\ref{second} we have $D=2nk_0^2\lambda''(k_0)\eta^2(1+o(1))$, so
+\[
+ c_l^2=\frac D{n_n}\to\frac{k_0^2\lambda''(k_0)}{4\tau}=V^2
+\]
+by Proposition~\ref{cone}. By Theorem~\ref{second} we also have $B=O(\eta^2)$, so $B\to0$ and $B^2/D\to0$. Hence $c_\kappa^2\to nA_+$. The sum of the 2 solutions is $nA-2B+c_l^2$, which tends to $c_+^2+V^2$. Their product is $fn(A-B^2/D)\,c_l^2$, which tends to $c_+^2V^2$.
+\end{proof}
+
+This proves Theorem~\ref{A}. The equality $c_l=V$ at the birth has a simple explanation. The pattern is made of roton waves, with wave numbers near $k_0$ and $-k_0$. When we deform the lattice slowly, we replace $k_0$ by nearby values, and the cost is given by $\lambda''(k_0)$. The inertia is the one of the pattern, which is $\tau$. The same 2 numbers give the slope of the cone. When $c_+^2>0$ the crystal is stable near its birth, as we will see in Theorem~\ref{stable}.
+
+The theorem also says that the superfluid fraction starts from 1, and that it decreases linearly in $a_c-a$. We have $\eta^2\sim\partial_a\lambda\,(a_c-a)/\beta$ for the best period, and hence
+\[
+ 1-f\sim\frac{8\tau\,\partial_a\lambda}\beta\,(a_c-a).
+\]
+For dysprosium at $n=1500$ this means a loss of $0.338$ per Bohr radius at the beginning. In the program \texttt{crystal.py} we do not use any expansion. It finds the crystals by Newton's method, with 6 or 8 harmonics along the tube, then the locally best period, the 4 numbers and the speeds. Here is the comparison very close to the birth, at $a=a_c-0.01$. The speeds are in mm/s.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$n$&$c_2$&$c_l$&$V$&$c_\kappa$&$c_1$&$c_+$&$c_0$\\\hline
+1500&0.6723&0.6745&0.6744&0.9773&0.9789&0.9773&1.0326\\\hline
+2500&0.7168&0.7183&0.7183&1.2031&1.2039&1.2031&1.2049\\\hline
+\end{tabular}
+\end{center}
+
+After the birth, do the speeds increase or decrease? The equation of Theorem~\ref{order} gives an answer in terms of the 2 simpler functions $c_\kappa^2$ and $fc_l^2$.
+
+\begin{prop}\label{first}
+Suppose that $\beta>0$, $c_+>0$ and $c_+\neq V$, and that $c_\kappa^2$, $fc_l^2$ and $\nu$ are differentiable functions of $\varepsilon=a_c-a$, up to $\varepsilon=0$. Let $m,M$ be the $2$ functions $c_\kappa^2,fc_l^2$, with $m<M$ at $\varepsilon=0$. Then the derivative of $c_2^2$ at $\varepsilon=0$ is
+\[
+ (c_2^2)'=m'-\frac m{M-m}\cdot\frac{8\tau\,\partial_a\lambda}\beta\,\nu^2V^2 ,
+\]
+where all the quantities are taken at $\varepsilon=0$.
+\end{prop}
+
+\begin{proof}
+Let $h=(1-f)\nu^2c_l^2$ and $z=c_2^2$, so that $(z-m)(z-M)=hz$. At $\varepsilon=0$ we have $h=0$ and $z=m$, and by the formula for $1-f$ the derivative of $h$ is $8\tau\,\partial_a\lambda\,\nu^2V^2/\beta$. Differentiating the equation we get $(z'-m')(m-M)=h'm$.
+\end{proof}
+
+So the repulsion always pushes the slow sound down at the beginning, but the function $m$ can win. When $c_+<V$ the slow sound is the old one, and $m=c_\kappa^2$. We will see in Section 10 that this happens for dysprosium at low density. If $c_+=V$ and $\nu\neq0$, then the 2 speeds start from the same point, and they separate like $\sqrt\varepsilon$.
+
+\section{The jump of the old sound}
+
+By Theorem~\ref{second} the second derivative of the energy jumps from $A_0$ to $A_+$. We want to express the jump with the curve $a_c(n)$.
+
+\begin{thm}\label{jump}
+At a roton point with $\beta>0$ we have
+\[
+ c_0^2-c_+^2=\frac{2n^2(\partial_n\lambda)^2}\beta=\frac{2n^2(\partial_a\lambda)^2}\beta\,a_c'(n)^2 .
+\]
+So the squared speed can only jump down, and the jump is $0$ exactly at the stationary points of the function $a_c(n)$.
+\end{thm}
+
+\begin{proof}
+The first equality is the definition of $A_+$, multiplied by $n$. For the second one we differentiate the equation $\lambda(k_0(n),n,a_c(n))=0$. Since $\lambda'(k_0)=0$, we get $\partial_n\lambda+\partial_a\lambda\,a_c'(n)=0$.
+\end{proof}
+
+This proves Theorem~\ref{B}, with $C=2n^2(\partial_a\lambda)^2/\beta$. The formula has the form of the relations of Ehrenfest for phase transitions of the second order. Along the curve $a=a_c(n)$ the first derivatives of the energy are continuous, so the jumps of the second derivatives are related, and the jump of $\partial_n^2e$ is $a_c'(n)^2$ times the jump of $\partial_a^2e$. With this argument we can see without computation that the jump vanishes at the top of the curve. Also, the branch which tends to $c_+$ can be the fast one or the slow one. But the sign, and the fact that it is a jump of the sound and not only of the compressibility, come from Theorems~\ref{second} and~\ref{limits}.
+
+The number $\beta$ depends on the density, and the interval of the densities with $\beta>0$ ends where $\beta=0$. Near such a point $C\to\infty$. If $a_c'(n)\neq0$ there, then $c_+^2\to-\infty$, so before the end $c_+^2$ becomes negative.
+
+\begin{cor}\label{ends}
+Suppose that at the density $n_*$ we have $\beta=0$ and $a_c'(n_*)\neq0$. Then for densities close to $n_*$ with $\beta>0$, the weak crystals with the locally best period are unstable, with $\omega^2<0$ for long waves.
+\end{cor}
+
+\begin{proof}
+We have $D>0$ and $A-B^2/D\to A_+<0$ for $a\to a_c$. So in the equation of Theorem~\ref{sound} the product of the 2 solutions is negative, and one of them is negative.
+\end{proof}
+
+What happens there? The crystal is a local minimum of the energy among the periodic functions with density $n$. But in a long tube the density does not have to be the same everywhere, and it is better to have 2 parts, one with a higher and one with a lower density. This is a general phenomenon for patterns with a conservation law~\cite{MC}. The right quantity for this question is $E-\mu n$ at a fixed chemical potential $\mu$, where the crystal exchanges atoms with a reservoir.
+
+\begin{prop}\label{mu}
+Let $n$ be the density of the uniform gas with chemical potential $\mu$, and let $\Omega_r(\eta)$ be the minimum of $e_r(\eta)-\mu n'$ over the densities $n'$ close to $n$. Then
+\[
+ \Omega_r(\eta)=\Omega_r(0)+2n\lambda(k)\,\eta^2+\Big(n\beta-\frac{2(\lambda(k)+n\,\partial_n\lambda(k))^2}{A_0}\Big)\eta^4+O(|\eta|^5).
+\]
+At the roton point the coefficient of $\eta^4$ is equal to $n\beta A_+/A_0$.
+\end{prop}
+
+\begin{proof}
+Let $n'=n+\delta$. By Lemma~\ref{reduced} the terms of $e_r-\mu n'$ which contain $\delta$ are $\frac{A_0}2\delta^2+2\partial_n(n\lambda)\,\delta\eta^2$, up to smaller ones. The minimum is attained at $\delta=-2(\lambda+n\,\partial_n\lambda)\,\eta^2/A_0$ at the leading order, and this gives the formula. At the roton point $\lambda=0$, and $2n(\partial_n\lambda)^2=\beta(A_0-A_+)$ by the definition of $A_+$.
+\end{proof}
+
+So for $\beta>0$ and $A_+>0$ the crystal appears in a continuous way also at a fixed chemical potential, when $\lambda(k)$ becomes negative. For $\beta>0$ and $A_+<0$ this is true only at a fixed density, which is the condition used in most of the numerical computations. The next theorem says that the first case is the stable one. It is proved in the next section.
+
+\begin{thm}\label{stable}
+At a roton point with $\beta>0$ and $c_+^2>0$, the crystals with the locally best period are stable for $a<a_c$ close to $a_c$. More precisely, $M_q>0$ for all $q$ with $0<|q|\leq k/2$, so all the frequencies are real.
+\end{thm}
+
+This does not exclude that other states, for instance localized ones, have a smaller energy. They were found in~\cite{SMGT} for some parameters where the bifurcation is continuous. In~\cite{Wo} there is a computation of the coexistence of the 2 phases where the transition is discontinuous.
+
+For dysprosium the curve $a_c(n)$ is in the next picture, computed with the program \texttt{table.py}. The unit is 1000 atoms per micrometer. Above the curve the uniform gas is stable. In the blue part the birth is continuous and stable. In the 2 brown parts the birth is continuous at fixed density, but unstable. In the 2 dashed parts we have $\beta<0$, so the curve is only the limit of the stability of the uniform gas, and there are crystals already above it. At the top there is no jump.
+
+\begin{center}
+\begin{tikzpicture}[x=2.75cm,y=.56cm,>=stealth,font=\small]
+\begin{scope}[shift={(0,-84)}]
+\draw[->] (.6,84)--(5.1,84) node[right] {$n$};
+\draw[->] (.6,84)--(.6,93.6) node[right] {$a_c$ (Bohr radii)};
+\foreach \x in {1,2,3,4} \draw (\x,84.12)--(\x,83.88) node[below] {$\x$};
+\foreach \y in {86,88,90,92} \draw (.625,\y)--(.575,\y) node[left] {$\y$};
+\draw[black!50,thick,dashed] plot coordinates {(0.7,84.513) (0.75,85.325) (0.8,86.038) (0.809,86.162)};
+\draw[brown,line width=2.2pt] plot coordinates {(0.809,86.162) (0.85,86.668) (0.9,87.227) (0.95,87.726) (0.966,87.876)};
+\draw[blue,very thick] plot[smooth] coordinates {(0.966,87.876) (0.97,87.911) (0.98,88) (1,88.173) (1.05,88.575) (1.1,88.937) (1.2,89.561) (1.3,90.075) (1.4,90.502) (1.5,90.857) (1.6,91.154) (1.75,91.511) (1.9,91.784) (2,91.927) (2.1,92.046) (2.25,92.182) (2.4,92.278) (2.5,92.323) (2.6,92.355) (2.7,92.375) (2.846,92.385) (3,92.374) (3.2,92.334) (3.5,92.225) (3.7,92.127) (3.85,92.041) (4,91.947) (4.1,91.879) (4.2,91.808) (4.3,91.735) (4.4,91.658) (4.45,91.618) (4.47,91.602) (4.478,91.596)};
+\draw[brown,line width=2.2pt] plot coordinates {(4.478,91.596) (4.5,91.578) (4.517,91.564)};
+\draw[black!50,thick,dashed] plot coordinates {(4.517,91.564) (4.6,91.495) (4.8,91.323)};
+\fill[magenta] (2.846,92.385) circle (2.2pt);
+\node[magenta] at (2.846,93) {no jump};
+
+\draw[black!40] (.809,86.162)--(1.25,85.6); \node[right] at (1.23,85.6) {$810$};
+\draw[black!40] (.966,87.876)--(1.35,87.1); \node[right] at (1.33,87.1) {$966$};
+\draw[black!40] (4.478,91.596)--(4.25,90.6); \node at (4.2,90.25) {$4477$};
+\draw[black!40] (4.517,91.564)--(4.65,90.6); \node at (4.72,90.25) {$4516$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\section{The 3 branches near the birth}
+
+At $a=a_c$ the uniform gas has 3 frequencies equal to 0. One comes from the sound at the wave number 0, and 2 from the roton at $k_0$ and $-k_0$. In the crystal these become 3 branches, for the phase, the translations and the amplitude. We study them together, for small $q$, $\omega$ and $\eta$. We use the method of the proof of Theorem~\ref{sound}, with a kernel of dimension 3. The difficulty is to have estimates which are good both for $q\ll\eta$ and for $q\gg\eta$.
+
+Let $R$ be the crystal with the locally best period, for $a<a_c$ close to $a_c$, and let $\eta>0$ be its amplitude. Consider the operator $T(q,\omega)$ from Section 4, and the vectors
+\[
+ e_c=(2w\cos\theta,0),\qquad e_s=\Big(-\frac1{\eta k}\,\partial_xR,\,0\Big),\qquad e_0=(0,R).
+\]
+They are orthogonal, and $e_s=(2w\sin\theta,0)+O(\eta)$. For $\eta\to0$ and $q=\omega=0$ they span the kernel of $T$. Let $P$ be the projection on these 3 vectors, and $Q=1-P$. For small $\eta,q,\omega$ the operator $QTQ$ is invertible on the image of $Q$, with a bounded inverse, and $T$ has a kernel exactly when the matrix $S$ with entries $S_{ij}=\langle Se_j,e_i\rangle$, defined as in Section 4, has determinant 0. For $q=\omega=0$ the vectors $e_s$ and $e_0$ are in the kernel of $T$ for every $\eta$, and this is the reason for this choice.
+
+\begin{lem}\label{matrix}
+Let $r=|q|+|\omega|$. When $\eta,q,\omega\to0$ we have
+\begin{align*}
+ S_{ss}&=\frac{4n\tau}{k_0^2}\,(V^2q^2-\omega^2)+o(r^2),\qquad
+ S_{00}=\frac1{2A_0}\,(c_0^2q^2-\omega^2)+o(r^2),\\
+ S_{cc}&=4n\beta\,\frac{A_+}{A_0}\,\eta^2+\frac{4n\tau}{k_0^2}\,(V^2q^2-\omega^2)+o((\eta+r)^2),\\
+ S_{c0}&=\frac{2n\,\partial_n\lambda}{A_0}\,\omega\eta+o(r(\eta+r)),\qquad S_{s0}=o(r^2),\qquad S_{cs}=o(r(\eta+r)),
+\end{align*}
+where the constants are computed at the roton point, and the same holds for $S_{0c},S_{0s},S_{sc}$.
+\end{lem}
+
+\begin{proof}
+\emph{The harmonic $0$.} The operator $T(q,\omega)$ is a smooth function of $q$, with values in the operators from $X$ to $L^2$, except for one term. This is the part of $2R\,U*(R\,\cdot)$ which passes through the harmonic 0 of $R\alpha$, where we have the operator $U_q$, which is only continuous at $q=0$. Let $T^0$ be the operator where $U_q$ is replaced by $U_0$ in this term, and let $S^0$ be its matrix. With $B(\alpha,\beta)=\langle R\alpha\rangle_x$, which is a function of $y$, we have $T-T^0=2B^*(U_q-U_0)B$.
+
+Let $Z=P-Q(QTQ)^{-1}QTP$, and let $Z_0$ be the same operator for $T^0$ and the frequency $\overline\omega$. We have $QTZ=0$, $S=PTZ$, and similarly for $Z_0$. It follows that
+\[
+ S-S^0=Z_0^*(T-T^0)Z=2(BZ_0)^*(U_q-U_0)BZ .
+\]
+The vector $T(q,\omega)e_j$ is $O(r)$ for $j=s,0$, and $O(\eta+r)$ for $j=c$, so the same is true for $Ze_j-e_j$. Let $v(y)=w(y)+\max_xR(x,y)$. When $\eta\to0$ this function converges to $w+u$, in $L^2$ and uniformly. We have $|\langle R\alpha\rangle_x|\leq v\,\langle|\alpha|^2\rangle_x^{1/2}$. Moreover $Be_s=Be_0=0$, and $Be_c=2w\langle(R-u)\cos\theta\rangle_x$. So $BZe_j=vg_j$, where the norm of $g_j$ is $O(r)$ for $j=s,0$ and $O(\eta+r)$ for $j=c$. By assumption (2) the operator $v(U_q-U_0)v$ tends to 0 in norm. So $S-S^0$ has only errors of the size allowed in the statement, and we can replace $S$ by $S^0$.
+
+\emph{The symmetries.} The entries of $S^0$ are smooth in $q$ and $\omega$, with derivatives which are continuous in $\eta$ up to $\eta=0$. They are also differentiable in $\eta$ at $\eta=0$. For $e_s$ this follows from $R=u+2\eta w\cos\theta+\eta^2v_2+o(\eta^2)$, and from the equation $Me_s=0$, which gives the convergence in $X$ if we have it in $L^2$. The change of $x$ into $-x$ sends $q$ to $-q$ and $e_s$ to $-e_s$. The change of the sign of the second component sends $\omega$ to $-\omega$ and $e_0$ to $-e_0$. The translation by half a period sends $\eta$ to $-\eta$, and it changes the signs of $e_c$ and $e_s$ when we keep $\eta$ as a parameter. Let us look at the entries one by one.
+
+The entries $S^0_{ss}$ and $S^0_{00}$ are even in $q$ and in $\omega$, and they vanish at $q=\omega=0$. So they are combinations of $q^2$ and $\omega^2$, up to $o(r^2)$, with the coefficients computed at $\eta=0$. The entry $S^0_{s0}$ is odd in $q$ and in $\omega$, so it is $q\omega$ times a continuous function. This function vanishes at $\eta=0$, where the harmonics are not mixed.
+
+The entry $S^0_{cs}$ is odd in $q$ and even in $\omega$. So it is $q(h(\eta)+O(r^2))$, where $h(\eta)$ is the derivative in $q$ at $q=\omega=0$. We have $h(0)=0$, because $\lambda'(k_0)=0$, and $h$ is even, so $h(\eta)=o(\eta)$. The entry $S^0_{c0}$ is odd in $\omega$ and even in $q$. So it is $\omega(h_1(\eta)+O(r^2))$ with $h_1$ odd, and $h_1(\eta)=h_1'(0)\eta+o(\eta)$. Finally $S^0_{cc}$ is even in $q$ and in $\omega$. It is the sum of its value at $q=\omega=0$ and of a combination of $q^2$ and $\omega^2$, up to $o(r^2)$.
+
+\emph{The terms with $q^2$ and $\omega^2$.} These are computed at $\eta=0$, for the uniform gas. The perturbation theory of the eigenvalue $\lambda(k_0\pm q)$ gives $\frac12\lambda''(k_0)q^2\cdot2n$ for $e_c$ and $e_s$, because the norm of $2w\cos\theta$ is $\sqrt{2n}$. With the definition of $V$ this is $4n\tau V^2q^2/k_0^2$. The term with $\omega^2$ is $-\omega^2$ times $2\int w\,L(k_0)^{-1}w=4n\tau/k_0^2$. For $e_0$ we have $\frac{q^2}2n$ and $-\omega^2\langle u,M(0)^{-1}u\rangle=-\omega^2/2A_0$, and $c_0^2=nA_0$.
+
+\emph{The value of $S_{cc}$ at $q=\omega=0$.} This is half of the second derivative of $E-\mu n$ at the crystal, in the direction of the amplitude, when all the other variables adapt themselves. By Lemma~\ref{reduced} the other variables except the density are already eliminated in the function $e_r(\eta,n)-\mu n$, with $k,a$ fixed. At the crystal $\lambda+\beta\eta^2=o(\eta^2)$, so half of the matrix of its second derivatives in $\eta$ and $n$ has the entries
+\[
+ 4n\beta\eta^2+o(\eta^2),\qquad2n\,\partial_n\lambda\,\eta+o(\eta),\qquad\frac{A_0}2+o(1).
+\]
+We eliminate the density. The result is $4n\beta\eta^2-8n^2(\partial_n\lambda)^2\eta^2/A_0+o(\eta^2)$, and this is $4n\beta\frac{A_+}{A_0}\eta^2+o(\eta^2)$. Here it is not important if the crystal is a minimum of $E-\mu n$ or a saddle point.
+
+\emph{The coefficient of $\omega\eta$ in $S_{c0}$.} The derivative of $S_{c0}$ with respect to $\omega$ at $q=\omega=0$ is $-\langle\delta R,R\rangle$, where $\delta R$ is the derivative of the state with respect to the amplitude, when the other variables adapt themselves at fixed $\mu$. This is $-\frac12$ times the derivative of the density, which by the matrix above is $-4n\,\partial_n\lambda\,\eta/A_0+o(\eta)$.
+\end{proof}
+
+With this lemma the 3 branches are determined by an algebraic equation.
+
+\begin{thm}\label{branches}
+Consider a roton point with $\beta>0$ and $A_+\neq0$, and put $\delta^2=k_0^2\beta/\tau$. For $\eta$ and $q$ small, exactly $3$ eigenvalues $\omega^2$ of $L_qM_q$, counted with multiplicity, are close to $0$. When $\eta\to0$ and $q\to0$ we have the following limits.
+
+$(1)$ If $q/\eta\to s$, then the numbers $\omega^2/\eta^2$ tend to $V^2s^2$, and to the $2$ solutions $z$ of
+\[
+ (z-c_0^2s^2)(z-V^2s^2-\delta^2)=(c_0^2-c_+^2)\,\delta^2s^2 .
+\]
+
+$(2)$ If $q/\eta\to0$, then for the $2$ smallest eigenvalues $\omega^2/q^2$ tends to $V^2$ and $c_+^2$.
+
+$(3)$ If $q/\eta\to\infty$, then the numbers $\omega^2/q^2$ tend to $V^2,V^2,c_0^2$.
+\end{thm}
+
+\begin{proof}
+For $\eta=q=0$ the determinant of $S$ is $-\frac{\omega^6}{2A_0}(4n\tau/k_0^2)^2(1+o(1))$. On a small circle around 0 in the variable $\omega$ it has the winding number 6, and this does not change for small $\eta$ and $q$. The determinant is even in $\omega$, so there are 3 solutions $\omega^2$ inside.
+
+(1) We put $q=s\eta$ and $\omega^2=z\eta^2$, and we divide $S$ by $\eta^2$. All the errors tend to 0, and the limit of the determinant has the factor $V^2s^2-z$ and the factor $S_{cc}S_{00}-S_{c0}S_{0c}$. We use $4n\beta=\frac{4n\tau}{k_0^2}\delta^2$ and $2n(\partial_n\lambda)^2=\beta(A_0-A_+)$, and the second factor gives the equation
+\[
+ \Big(\frac{A_+}{A_0}\,\delta^2+V^2s^2-z\Big)(c_0^2s^2-z)=\Big(1-\frac{A_+}{A_0}\Big)\delta^2z .
+\]
+We expand, and we use $c_0^2A_+/A_0=c_+^2$. This is the equation in the statement.
+
+(2) We take $\omega=O(q)$ and we eliminate the vector $e_c$. This is possible because $S_{cc}$ is of the order of $\eta^2$. By the estimates of the lemma, $S_{cs}S_{sc}/S_{cc}$ and $S_{cs}S_{0c}/S_{cc}$ are $o(q^2)$, and $S_{00}$ becomes
+\[
+ S_{00}-\frac{S_{c0}S_{0c}}{S_{cc}}=\frac{nq^2}2-\frac{\omega^2}{2A_0}\Big(1+\frac{2n(\partial_n\lambda)^2}{\beta A_+}\Big)+o(q^2)=\frac1{2A_+}\,(c_+^2q^2-\omega^2)+o(q^2).
+\]
+So after dividing by $q^2$ we have a diagonal matrix in the limit, with the solutions $V^2$ and $c_+^2$.
+
+(3) We divide $S$ by $q^2$. The terms with $\eta$ disappear in the limit, and we have a diagonal matrix. In the 3 cases the convergence of the solutions, with their multiplicities, follows from the theorem of Rouch\'e.
+\end{proof}
+
+This proves Theorem~\ref{D}, with $\Delta=\delta\eta$. For $q=0$ the first part gives the gap, which is $\Delta(1+o(1))$. The product of the 2 solutions in $(1)$ is $s^2(c_0^2V^2s^2+c_+^2\delta^2)$. So for $c_+^2>0$ all the frequencies are real, and for $c_+^2<0$ there are unstable waves with $0<|q|<\frac{\sqrt{-c_+^2}}{c_0V}\Delta$, at the leading order.
+
+The old sound of the uniform gas is still there for $q\gg\Delta$, with its old speed, and there is no jump at a fixed wave number. We also see how the gap closes. For the best period $\eta^2\sim\partial_a\lambda(a_c-a)/\beta$, and hence
+\[
+ \Delta^2\sim\frac{k_0^2\,\partial_a\lambda}\tau\,(a_c-a) .
+\]
+On the other side of $a_c$, the minimal frequency of the roton is given by the same formula with $2\tau$ instead of $\tau$, by Proposition~\ref{cone}. So at the same distance from $a_c$ the gap of the amplitude is $\sqrt2$ times the gap of the roton, and the number $\beta$ does not matter. The square root law was found numerically in~\cite{BCBF} on both sides, and the ratio $\sqrt2$ is the usual one for a quartic energy.
+
+\begin{proof}[Proof of Theorem \ref{stable}]
+For $|q|\geq\delta_0$ the operator $M_q$ is close to the one of the uniform gas at $a=a_c$, which is positive for $\delta_0\leq|q|\leq k/2$, because $\lambda(p)>0$ for $p\neq\pm k_0$. So we can suppose that $q$ is small. We use Lemma~\ref{matrix} for $\omega=0$, where only the vectors $e_c$ and $e_s$ are concerned. We have $S_{ss}=n\lambda''(k_0)q^2+o(q^2)$, and $S_{cc}\geq c\,(q^2+\eta^2)$ with $c>0$, because $A_+>0$. The lemma also gives $|S_{cs}|^2=o(q^2(q^2+\eta^2))$, and this is smaller than $S_{cc}S_{ss}$ for $q\neq0$. So the matrix is positive, and $M_q>0$.
+\end{proof}
+
+In the next picture we have the 3 branches for dysprosium at $n=1500$ and $a=a_c-0.02$. The curves are the solutions of the equations in Theorem~\ref{D}, and the dots are the frequencies computed from the crystal, with the program \texttt{branches.py}. The dashed line is $\omega=c_0q$. The wave number $q$ is in inverse micrometers.
+
+\begin{center}
+\begin{tikzpicture}[x=52cm,y=.2cm,>=stealth,font=\small]
+\draw[->] (0,0)--(.185,0) node[right] {$q$};
+\draw[->] (0,0)--(0,31) node[right] {$\omega/2\pi$ (Hz)};
+\foreach \x in {.05,.1,.15} \draw (\x,.3)--(\x,-.3) node[below] {$0\x$};
+\foreach \y in {10,20} \draw (.0011,\y)--(-.0011,\y) node[left] {$\y$};
+\draw[black!45,dashed] plot coordinates {(0,0) (0.1716,28.196)};
+\draw[blue,thick] plot coordinates {(0,0) (0.0039,0.418) (0.0078,0.837) (0.0117,1.255) (0.0156,1.674) (0.0195,2.092) (0.0234,2.511) (0.0273,2.929) (0.0312,3.348) (0.0351,3.766) (0.039,4.185) (0.0429,4.603) (0.0468,5.022) (0.0507,5.44) (0.0546,5.859) (0.0585,6.277) (0.0624,6.696) (0.0663,7.114) (0.0702,7.533) (0.0741,7.951) (0.078,8.37) (0.0819,8.788) (0.0858,9.207) (0.0897,9.625) (0.0936,10.043) (0.0975,10.462) (0.1014,10.88) (0.1053,11.299) (0.1092,11.717) (0.1131,12.136) (0.117,12.554) (0.1209,12.973) (0.1248,13.391) (0.1287,13.81) (0.1326,14.228) (0.1365,14.647) (0.1404,15.065) (0.1443,15.484) (0.1482,15.902) (0.1521,16.321) (0.156,16.739) (0.1599,17.158) (0.1638,17.576) (0.1677,17.995) (0.1716,18.413)};
+\draw[magenta,thick] plot coordinates {(0,0) (0.0039,0.607) (0.0078,1.213) (0.0117,1.818) (0.0156,2.423) (0.0195,3.026) (0.0234,3.628) (0.0273,4.227) (0.0312,4.823) (0.0351,5.417) (0.039,6.006) (0.0429,6.591) (0.0468,7.17) (0.0507,7.742) (0.0546,8.307) (0.0585,8.863) (0.0624,9.409) (0.0663,9.944) (0.0702,10.465) (0.0741,10.973) (0.078,11.465) (0.0819,11.943) (0.0858,12.404) (0.0897,12.851) (0.0936,13.285) (0.0975,13.706) (0.1014,14.116) (0.1053,14.517) (0.1092,14.911) (0.1131,15.298) (0.117,15.681) (0.1209,16.06) (0.1248,16.436) (0.1287,16.811) (0.1326,17.184) (0.1365,17.556) (0.1404,17.928) (0.1443,18.3) (0.1482,18.672) (0.1521,19.044) (0.156,19.417) (0.1599,19.791) (0.1638,20.165) (0.1677,20.54) (0.1716,20.916)};
+\draw[brown,thick] plot coordinates {(0,11.317) (0.0039,11.326) (0.0078,11.355) (0.0117,11.403) (0.0156,11.47) (0.0195,11.556) (0.0234,11.662) (0.0273,11.786) (0.0312,11.928) (0.0351,12.09) (0.039,12.271) (0.0429,12.47) (0.0468,12.689) (0.0507,12.927) (0.0546,13.186) (0.0585,13.465) (0.0624,13.765) (0.0663,14.088) (0.0702,14.434) (0.0741,14.803) (0.078,15.196) (0.0819,15.613) (0.0858,16.053) (0.0897,16.516) (0.0936,16.999) (0.0975,17.502) (0.1014,18.022) (0.1053,18.556) (0.1092,19.104) (0.1131,19.664) (0.117,20.233) (0.1209,20.81) (0.1248,21.395) (0.1287,21.986) (0.1326,22.582) (0.1365,23.182) (0.1404,23.787) (0.1443,24.395) (0.1482,25.006) (0.1521,25.619) (0.156,26.235) (0.1599,26.853) (0.1638,27.472) (0.1677,28.093) (0.1716,28.716)};
+\foreach \p in {{(0.024,2.52)},{(0.024,3.66)},{(0.024,11.67)},{(0.036,3.88)},{(0.036,5.58)},{(0.036,12.15)},{(0.055,5.81)},{(0.055,8.21)},{(0.055,13.17)},{(0.073,7.72)},{(0.073,10.64)},{(0.073,14.61)},{(0.091,9.62)},{(0.091,12.82)},{(0.091,16.45)},{(0.109,11.5)},{(0.109,14.8)},{(0.109,18.59)},{(0.127,13.33)},{(0.127,16.69)},{(0.127,20.9)},{(0.145,15.13)},{(0.145,18.58)},{(0.145,23.25)},{(0.164,16.88)},{(0.164,20.51)},{(0.164,25.6)}} \fill[black] \p circle (1.3pt);
+\node[blue] at (.147,13.2) {crystal}; \node[magenta] at (.187,20.2) {phase}; \node[brown] at (.036,14) {amplitude};
+\end{tikzpicture}
+\end{center}
+
+The gap is 11.3 Hz. At the first dots the differences between the spectrum and the equations are smaller than 1 percent, and near the crossing they are smaller than 1.5 percent. They grow to about 7 percent at the end of the upper branch. This is a comparison at the leading order, and the differences become smaller when $a$ is closer to $a_c$. Since $V<c_0$ for dysprosium, the old sound meets the amplitude branch, and it continues on the upper branch. The crossing without interaction would be at the wave number $q_*=\Delta/\sqrt{c_0^2-V^2}$. For $n=1500$ and $a_c-a=0.1$ the corresponding wavelength $2\pi/q_*$ is about 31 micrometers. This is longer than the clouds used in the experiments, so the jump should not be visible so close to $a_c$. If $V>c_0$, then the 3 branches are arranged differently. The amplitude branch goes up with slope $V$, and the slope of the phase branch increases from $c_+$ to $c_0$. So in this case the old sound does not meet the amplitude branch, and there is no crossing. For dysprosium we have $V<c_0$ at all the densities in the first table of Section 10, but the case $V>c_0$ appears too, in the second example of Section 9.
+
+\section{The crystals on a line}
+
+On a line there is no $y$ and no trap, and the uniform state is $u=\sqrt n$. With $W(p)=\widehat U(p)+F''(n)$ we have $\lambda(p)=G(p)$ and
+\[
+ G(p)=\frac{p^2}2+2nW(p),\qquad\omega^2=\frac{p^2}2\,G(p),\qquad c_0^2=nW(0)=\frac{G(0)}2 .
+\]
+A roton point is a point $k_0$ with $G(k_0)=G'(k_0)=0$ and $G''(k_0)>0$, while $G>0$ elsewhere. We have $w=\sqrt n$ and $\tau=1$. So the slope of the cone is $V=\frac{k_0}2\sqrt{G''(k_0)}$, and the other constants are explicit too.
+
+\begin{prop}\label{line}
+Let $\varphi_3=n^2F'''(n)$ and $\varphi_4=n^3F''''(n)$. At a roton point we have
+\begin{align*}
+ \beta&=k_0^2+\frac{G(2k_0)}2+4\varphi_3+4\varphi_4-\frac{(G(2k_0)-3k_0^2+4\varphi_3)^2}{2G(2k_0)},\\
+ c_0^2-c_+^2&=\frac{(k_0^2-4\varphi_3)^2}{2\beta} ,
+\end{align*}
+the second formula being for $\beta\neq0$.
+\end{prop}
+
+\begin{proof}
+We have $4nW(k_0)=-k_0^2$ and $2nW(2k_0)=G(2k_0)-2k_0^2$. In Proposition~\ref{beta} the functions are constant, and $s=\sqrt n\,(4\varphi_3-k_0^2)$. The minimum over $z$ is attained at $z=-\sqrt n$, and its value is $-2n^2W(0)+2nk_0^2-8n\varphi_3$. Moreover $h_2=\sqrt n\,(G(2k_0)-3k_0^2+4\varphi_3)$. By adding everything we get $\beta$. For the jump we use Theorem~\ref{jump}, with $\partial_nG(k_0)=2W(k_0)+2nF'''(n)=(4\varphi_3-k_0^2)/2n$.
+\end{proof}
+
+The number $W(0)$ does not appear in $\beta$. When $F=0$ we have $\varphi_3=\varphi_4=0$, and everything depends on only 2 numbers, which are $k_0$ and $G(2k_0)$.
+
+\begin{thm}\label{pure}
+Suppose that $F=0$. At a roton point we have
+\[
+ \beta=k_0^2\Big(4-\frac{9k_0^2}{2G(2k_0)}\Big),\qquad c_0^2-c_+^2=\frac{k_0^2\,G(2k_0)}{8G(2k_0)-9k_0^2} ,
+\]
+where the second formula is for $G(2k_0)\neq\frac98k_0^2$. The crystal with fixed density is born in a continuous way if $G(2k_0)>\frac98k_0^2$, and then $c_0^2-c_+^2>\frac18k_0^2$. The birth is stable if in addition $G(0)>2(c_0^2-c_+^2)$, and unstable if $G(0)<2(c_0^2-c_+^2)$.
+\end{thm}
+
+\begin{proof}
+The formula of $\beta$ is $k_0^2+\frac g2-\frac{(g-3k_0^2)^2}{2g}$ with $g=G(2k_0)$, and we expand the square. The jump is $k_0^4/2\beta$. The function $g\to g/(8g-9k_0^2)$ decreases to $\frac18$. The last statement follows from Theorem~\ref{stable} and from the equation of the sounds, because $c_0^2=G(0)/2$.
+\end{proof}
+
+This proves Theorem~\ref{E}. If $G(2k_0)=\frac98k_0^2$, then the next term of the energy decides. The number $\frac18k_0^2$ appears as the exact value of the jump in the variational computation of~\cite{PSB}, where the density has only one harmonic at the second order in the amplitude. We see now that this is the lower bound for all the interactions, and that it is reached in the limit $G(2k_0)\to\infty$.
+
+The jump is never 0 here, and we can see this also from Theorem~\ref{jump}. If $\widehat U$ is multiplied by a strength $s$, then $G$ depends only on the product $ns$, so the critical strength is $s_c=const/n$, and this function has no maximum and no minimum. The fluctuations change this. For $F(\rho)=\frac25\gamma\rho^{5/2}$ we have
+\[
+ \varphi_3=\frac34\,\gamma n^{3/2},\qquad\varphi_4=-\frac38\,\gamma n^{3/2},
+\]
+so the jump vanishes exactly when $3\gamma n^{3/2}=k_0^2$. We conclude that the point without jump is an effect of the quantum fluctuations.
+
+The 2 conditions in Theorem~\ref{pure} are really different. Let us take $n=1$ and the interaction with
+\[
+ G(p)=\frac{(p^2-1)^2}{2(p^2+2)}\Big(1+\frac{10p^2}{(1+p^2)^2}\Big)+a .
+\]
+Then $\widehat U(p)=\frac12G(p)-\frac14p^2$ is smooth and bounded, and for $a=0$ we have a roton point with $k_0=1$. We have $G(2)=\frac{39}{20}>\frac98$, so $\beta=\frac{22}{13}$ and the birth is continuous. But $c_0^2=\frac18$ and $c_0^2-c_+^2=\frac{13}{44}$, so $c_+^2=-\frac{15}{88}$, and the crystal is unstable. For the crystals with $a=-0.001$ and $a=-0.002$, the program \texttt{line.py} gives $c_\kappa^2=-0.1718$ and $-0.1731$, and the limit is $-0.1705$.
+
+As a second example we take $n=1$ and the interaction
+\[
+ \widehat U(p)=s\Big(1-\frac{3p^2}8\,e^{1-p^2/4}\Big),
+\]
+which is a repulsive delta interaction plus a term with a smooth and rapidly decreasing Fourier transform. The program \texttt{line.py} finds the roton point, and also the crystals for $s>s_c$, their 4 numbers and their spectrum. For several values of $\gamma$ we have the following constants. In the last 2 columns we have the solutions of the equation of the sounds, computed for the crystals with $s/s_c=1.002$ and $1.004$, and extrapolated linearly to $s=s_c$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+$\gamma$&$s_c$&$k_0$&$\beta$&$c_0$&$V$&$c_+$&crystal: $c_1$&crystal: $c_2$\\\hline
+0&1.6771&1.6784&5.926&1.2950&2.0848&1.0038&2.0848&1.0038\\\hline
+0.3&2.6842&1.7857&8.461&1.7704&2.7458&1.6807&2.7458&1.6806\\\hline
+1&4.8741&1.8749&10.739&2.5247&3.7806&2.5222&3.7807&2.5221\\\hline
+2&7.9201&1.9206&11.203&3.3046&4.8519&3.2683&4.8520&3.2680\\\hline
+\end{tabular}
+\end{center}
+
+Here $V>c_0$, so the crystal sound is the faster one. The differences are smaller than $0.0004$. At $\gamma=1.187$ we have $3\gamma=k_0^2$, and the jump is 0. For $\gamma=0$ and $s/s_c=1.001$ the gap divided by $\eta$ is $4.092$, and the limit given by Theorem~\ref{branches} is $k_0\sqrt\beta=4.086$.
+
+\section{The numbers for dysprosium}
+
+We consider now dysprosium 164 in a tube with the same transverse frequency 150 Hz in the 2 directions, and with the magnetic moments across the tube. This is the situation of~\cite{BCBF,SBB}, so we can compare. The unit of length is $\sqrt{\hbar/m\omega}=0.641$ micrometers, and the unit of speed is 0.604 mm/s. For each density we have solved the equation for $u$, found the roton point $(k_0,a_c)$, and computed $\tau$, $\beta$ and the speeds. This is done by \texttt{table.py}. We use $28\times42$ functions of $y$. The program \texttt{birth.py} compares this with $32\times48$ and $36\times54$ functions at 4 densities, and the digits given below do not change. The only delicate number is $c_+$ near the ends, where $\beta$ is small. At $n=4490$ we have $c_+^2=-1.025$ in squared mm/s, and with $24\times36$ functions it would be $-1.001$.
+
+In the following table $n$ is in atoms per micrometer, $a_c$ in Bohr radii, the period $l$ in micrometers and the speeds in mm/s. The last column is the gap of the amplitude, in Hz, to be multiplied by $\sqrt{a_c-a}$ with $a$ in Bohr radii.
+
+We can see several things in this table. When $n$ increases the period decreases slowly, and the number of atoms in one period, which is $nl$, goes from about 3000 to about 12000. The number $\tau$ is close to 1, so the inertia of the pattern is almost the one on a line. The slope $V$ is the most stable of the 3 speeds, and it changes by less than 20 percent, while $c_+$ is between 0.42 and 1.27. The gap changes by less than 50 percent. For $a_c-a=0.01$ it is between 6 and 10 Hz, and this is much smaller than the frequency 150 Hz of the trap.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+$n$&$a_c$&$l$&$\tau$&$\beta$&$V$&$c_0$&$c_+$&gap\\\hline
+1000&88.173&3.052&0.959&1.053&0.638&0.909&0.421&68.3\\\hline
+1100&88.937&3.024&0.960&1.572&0.647&0.937&0.696&71.1\\\hline
+1300&90.075&2.979&0.961&2.518&0.662&0.988&0.884&75.9\\\hline
+1500&90.857&2.942&0.963&3.327&0.674&1.033&0.977&80.0\\\hline
+2000&91.927&2.872&0.967&4.692&0.699&1.127&1.114&87.8\\\hline
+2500&92.323&2.822&0.972&5.124&0.718&1.205&1.203&92.8\\\hline
+2846&92.385&2.794&0.975&4.922&0.729&1.252&1.252&95.1\\\hline
+3000&92.375&2.783&0.976&4.714&0.733&1.271&1.271&95.9\\\hline
+3500&92.225&2.752&0.979&3.612&0.746&1.329&1.322&97.3\\\hline
+4000&91.947&2.727&0.981&1.998&0.756&1.381&1.347&97.5\\\hline
+4300&91.735&2.714&0.982&0.865&0.761&1.409&1.294&97.2\\\hline
+4400&91.658&2.710&0.982&0.469&0.763&1.419&1.171&97.0\\\hline
+4450&91.618&2.708&0.982&0.269&0.764&1.423&0.921&97.0\\\hline
+\end{tabular}
+\end{center}
+
+The program \texttt{density.py} finds the special densities. The top of the curve $a_c(n)$ is at $n=2845.8$, with $a_c=92.385$. We have $\beta=0$ at $n=809.6$ and at $n=4516.5$, and $c_+=0$ at $n=966.3$ and at $n=4477.0$. The values in the literature are $a_c=92.32$ at $n=2500$ and no jump at about 2850 in~\cite{BCBF}, and a continuous transition between about 800 and 4500 in~\cite{SBB}. So the agreement is very good. We did not find in the literature the 2 small intervals where the birth is continuous but unstable.
+
+\begin{center}
+\begin{tikzpicture}[x=2.75cm,y=2.75cm,>=stealth,font=\small]
+\draw[->] (.6,0)--(5,0) node[right] {$n$};
+\draw[->] (.6,0)--(.6,1.62) node[right] {speed (mm/s)};
+\foreach \x in {1,2,3,4} \draw (\x,.025)--(\x,-.025) node[below] {$\x$};
+\foreach \y in {0.5,1,1.5} \draw (.625,\y)--(.575,\y) node[left] {$\y$};
+\draw[blue,very thick] plot[smooth] coordinates {(0.97,0.635) (0.98,0.636) (1,0.638) (1.05,0.642) (1.1,0.646) (1.2,0.654) (1.3,0.662) (1.4,0.668) (1.5,0.674) (1.6,0.68) (1.75,0.688) (1.9,0.695) (2,0.699) (2.1,0.704) (2.25,0.709) (2.4,0.715) (2.5,0.718) (2.6,0.722) (2.7,0.725) (2.846,0.729) (3,0.733) (3.2,0.739) (3.5,0.746) (3.7,0.75) (3.85,0.753) (4,0.756) (4.1,0.758) (4.2,0.76) (4.3,0.761) (4.4,0.763) (4.45,0.764) (4.47,0.764)};
+\draw[black!55,thick] plot[smooth] coordinates {(0.97,0.9) (0.98,0.903) (1,0.908) (1.05,0.923) (1.1,0.937) (1.2,0.963) (1.3,0.988) (1.4,1.011) (1.5,1.033) (1.6,1.053) (1.75,1.083) (1.9,1.11) (2,1.127) (2.1,1.144) (2.25,1.168) (2.4,1.19) (2.5,1.205) (2.6,1.219) (2.7,1.232) (2.846,1.252) (3,1.271) (3.2,1.295) (3.5,1.329) (3.7,1.35) (3.85,1.366) (4,1.381) (4.1,1.391) (4.2,1.4) (4.3,1.409) (4.4,1.419) (4.45,1.423) (4.47,1.425)};
+\draw[magenta,very thick] plot coordinates {(0.966,0) (0.97,0.151) (0.98,0.283) (1,0.421) (1.05,0.598) (1.1,0.696) (1.2,0.812) (1.3,0.884) (1.4,0.936) (1.5,0.977) (1.6,1.012) (1.75,1.055) (1.9,1.092) (2,1.114) (2.1,1.134) (2.25,1.162) (2.4,1.187) (2.5,1.203) (2.6,1.218) (2.7,1.232) (2.846,1.252) (3,1.271) (3.2,1.293) (3.5,1.322) (3.7,1.337) (3.85,1.345) (4,1.347) (4.1,1.343) (4.2,1.33) (4.3,1.294) (4.4,1.171) (4.45,0.921) (4.47,0.563) (4.478,0)};
+\fill[magenta] (2.846,1.2517) circle (2.2pt);
+\node[blue] at (2.4,.62) {$V$}; \node[black!70] at (1.5,1.17) {$c_0$}; \node[magenta] at (1.65,.91) {$c_+$};
+\end{tikzpicture}
+\end{center}
+
+In this picture, with $n$ in units of 1000 atoms per micrometer, we see that the jump is small in a large interval around the top, and that near the 2 ends $c_+$ goes to 0. We have $c_+=V$ at $n=1070.5$ and at $n=4461.8$. Between these densities the crystal sound is the slow one at the birth, and outside it is the fast one.
+
+We checked the instability directly, with the program \texttt{unstable.py}. At $n=900$ the limit is $c_+^2=-0.694$, in squared mm/s, and for the crystal with $a_c-a=0.01$ the 2 solutions $c^2$ of the equation of the sounds are $0.399$ and $-0.612$. For $a_c-a=0.1$ the negative solution is $-0.196$. The spectrum of $L_qM_q$, computed independently, gives $\omega^2/q^2=-0.188,-0.181,-0.164$ for $q=0.015,0.02,0.03$ in the units of the tube, and this extrapolates to the same number at $q=0$. The unstable waves are those with $q$ smaller than about $0.11$, and at the leading order Theorem~\ref{branches} gives $0.126$. When $a$ decreases the negative solution increases, and it becomes 0 at $a_c-a=0.25$. After this the crystal is stable under slow deformations. So in a long tube with this density we expect first a mixture of 2 phases with different densities, and only later a regular crystal. In the other interval the effect is too small to be seen. At $n=4490$ it is already over for $a_c-a=0.0002$, and this is smaller than the numerical error of $a_c$ on some of our grids.
+
+The strong crystals are computed with \texttt{crystal.py}. Here are some of them, with $a_c-a$ in Bohr radii. The contrast is the difference between the maximum and the minimum of the density along the tube, divided by their sum.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+$n$&$a_c-a$&$l$&$f$&contrast&$c_1$&$c_2$&$c_\kappa$&$c_l$\\\hline
+970&0.1&3.090&0.912&0.401&0.697&0.309&0.360&0.626\\\hline
+970&0.35&3.157&0.744&0.648&0.807&0.354&0.537&0.616\\\hline
+970&1&3.313&0.474&0.851&0.910&0.316&0.681&0.613\\\hline
+970&2&3.548&0.254&0.943&0.940&0.249&0.745&0.622\\\hline
+1500&0.1&2.948&0.967&0.252&0.992&0.655&0.978&0.676\\\hline
+1500&0.5&2.972&0.840&0.527&1.036&0.591&0.979&0.683\\\hline
+1500&1&3.005&0.700&0.690&1.074&0.527&0.980&0.691\\\hline
+1500&2&3.081&0.471&0.851&1.120&0.425&0.979&0.709\\\hline
+1500&4&3.278&0.187&0.963&1.152&0.270&0.971&0.742\\\hline
+2500&0.1&2.825&0.973&0.228&1.211&0.704&1.203&0.719\\\hline
+2500&0.5&2.839&0.867&0.484&1.238&0.654&1.203&0.723\\\hline
+2500&1&2.856&0.747&0.644&1.266&0.599&1.201&0.731\\\hline
+2500&2&2.893&0.539&0.812&1.306&0.503&1.198&0.748\\\hline
+2500&4&2.989&0.249&0.944&1.352&0.345&1.188&0.787\\\hline
+\end{tabular}
+\end{center}
+
+For $n=1500$ and $n=2500$, when $a$ decreases, the fast sound becomes faster, and the slow one slower. The numbers $c_\kappa$ and $c_l$ change little, so this is mainly the effect of the superfluid fraction in the equation of Theorem~\ref{order}. At the end the gas consists of droplets which are weakly connected, and the slow sound is a wave of the superfluid between them.
+
+At low density the picture is different. For $n=970$, just above the beginning of the stable interval, we have $c_+=0.152$, so the slow sound at the birth is the old sound, and it is almost 0. Then the compressibility changes very fast, and the slow sound becomes faster, with a maximum of 0.354 mm/s at about $a_c-a=0.35$. After this it slows down as before. The fast sound also has a maximum, at $a_c-a=2$.
+
+\begin{center}
+\begin{tikzpicture}[x=4.3cm,y=3.3cm,>=stealth,font=\small]
+\begin{scope}[shift={(-85.7,0)}]
+\draw[->] (85.7,0)--(88.3,0) node[right] {$a$};
+\draw[->] (85.7,0)--(85.7,1.12) node[right] {speed (mm/s)};
+\foreach \x in {86,87,88} \draw (\x,.02)--(\x,-.02) node[below] {$\x$};
+\foreach \y in {0.5,1} \draw (85.715,\y)--(85.685,\y) node[left] {$\y$};
+\draw[black!40,dashed] (87.911,0)--(87.911,1);
+\draw[brown,thick,dashed] plot coordinates {(87.911,0.152) (87.901,0.188) (87.871,0.265) (87.811,0.36) (87.711,0.454) (87.561,0.537) (87.411,0.59) (87.161,0.646) (86.911,0.681) (86.561,0.713) (86.211,0.733) (85.911,0.745)};
+\draw[magenta,very thick] plot coordinates {(87.911,0.635) (87.901,0.641) (87.871,0.66) (87.811,0.697) (87.711,0.75) (87.561,0.807) (87.411,0.846) (87.161,0.886) (86.911,0.91) (86.561,0.928) (86.211,0.937) (85.911,0.94)}; \draw[blue,very thick] plot coordinates {(87.911,0.152) (87.901,0.185) (87.871,0.248) (87.811,0.309) (87.711,0.344) (87.561,0.354) (87.411,0.349) (87.161,0.334) (86.911,0.316) (86.561,0.291) (86.211,0.268) (85.911,0.249)};
+\fill[white,draw=magenta,thick] (87.911,.635) circle (1.7pt); \fill[white,draw=blue,thick] (87.911,.1518) circle (1.7pt); \fill[magenta] (87.911,.8996) circle (1.7pt);
+\node[magenta] at (86.5,1) {$c_1$}; \node[brown] at (86.5,.64) {$c_\kappa$}; \node[blue] at (86.5,.385) {$c_2$}; \node at (88.02,.635) {$V$}; \node at (88.02,.152) {$c_+$}; \node at (88.02,.9) {$c_0$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+At which density does the slow sound change its direction at the birth? The program \texttt{turn.py} computes the derivative of $c_2^2$ with respect to $a_c-a$ at the birth in 2 ways, from the crystals with $a_c-a=0.004$ and $0.008$, and from Proposition~\ref{first}. In squared mm/s per Bohr radius we have the following values.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$n$&970&985&1000&1010&1020&1035&1300\\\hline
+crystals&$1.196$&$0.619$&$0.099$&$-0.259$&$-0.665$&$-1.507$&$-0.438$\\\hline
+formula&$1.197$&$0.620$&$0.100$&$-0.259$&$-0.668$&$-1.535$&$-0.438$\\\hline
+\end{tabular}
+\end{center}
+
+The derivative is 0 at $n=1003$. Below this density the slow sound becomes faster after the birth, and above it becomes slower. Near $n=1070$, where $c_+=V$, the derivatives are large, because of the square root in Section 6.
+
+The assumptions of Definition~\ref{point} were checked numerically. The program \texttt{parity.py} computes the lowest eigenvalues of $M(p)$ for all the classes of functions, even or odd in $y_1$ and in $y_2$, for 5 densities and for 32 values of $p$ between 0.1 and 3.1. Only $\lambda(k_0)$ vanishes at $a=a_c$, and it is simple. For the crystals we used $16\times24$ functions of $y$ and 6 or 8 harmonics, with errors of about $10^{-3}$ in the speeds, or less.
+
+What can be seen in an experiment? In~\cite{Bo,C2,Ta} the clouds have some $10^4$ atoms on a length of 10 or 20 micrometers, so the densities are in the range of our table, but there are only a few periods. The waves of such a cloud are standing waves, with a small number of possible wave numbers. The 2 sounds then become 2 families of oscillations, and this was observed, see~\cite{C1}. A ring would be better for our theorems, see~\cite{He,SZ}. The temperature is also important. A temperature of 20 nK corresponds to 417 Hz, which is larger than all the frequencies near the birth.
+
+\section{Programs and questions}
+
+The programs are in the folder which accompanies this paper. We have described them in the text, and here is the list.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|l|l|}
+\hline
+\texttt{transverse.py}&the uniform gas in the tube, with the operators $L(p)$ and $M(p)$\\\hline
+\texttt{birth.py}&the roton point, the constants, and the convergence\\\hline
+\texttt{table.py}, \texttt{density.py}&the curve $a_c(n)$, and the special densities\\\hline
+\texttt{turn.py}&the derivatives of the speeds at the birth\\\hline
+\texttt{crystal.py}, \texttt{unstable.py}&the crystals in the tube, with the 4 numbers and the 2 speeds\\\hline
+\texttt{branches.py}&the spectrum of a crystal, and the 3 branches\\\hline
+\texttt{line.py}, \texttt{order.py}&the crystals on a line, and the identities of Section 5\\\hline
+\texttt{parity.py}, \texttt{spectrum.py}&the assumptions of Section 2, and the first picture\\\hline
+\texttt{figures.py}&the coordinates of the points in the pictures\\\hline
+\end{tabular}
+\end{center}
+
+Let us summarize what is proved. All the theorems are proved for the equation of Gross and Pitaevskii, with the assumptions of Sections 1 and 2 and with a roton point as in Definition~\ref{point}. The crystals are local minima of the energy, and stability is a property of the spectrum. For dysprosium the existence of the roton point, the condition $\lambda(p)>0$ for the other values of $p$, and the signs of $\beta$ and $c_+^2$ come from the computer. We have several questions.
+
+\begin{question}\label{monotone}
+In which region of the plane $(n,a)$ does the slow sound of dysprosium become faster when $a$ decreases?
+\end{question}
+
+At the birth this happens for $966<n<1003$, and for $n=970$ it continues until $a_c-a=0.35$. Near the upper end of the stable interval, where $c_+<V$, the numbers indicate the same behavior in a very small region. For general interactions there is no simple rule. If we add to $\widehat U$ a function of $a$ which is supported near the wave number 0, then for the weak crystals only $A$ changes. So for $c_+<V$ the derivative in Proposition~\ref{first} can have any sign.
+
+\begin{question}\label{global}
+When the birth is continuous and stable, is the crystal the global minimum of the energy, among all the states of a long tube with the same density?
+\end{question}
+
+This would mean that the transition is continuous in the sense of thermodynamics. Our theorems say only that there is no obstruction from the slow deformations. In the unstable intervals the answer is negative, and it would be interesting to compute there the coexistence of the 2 phases.
+
+\begin{question}\label{fluct}
+What are the speeds at the birth beyond the approximation of Gross and Pitaevskii?
+\end{question}
+
+In 1 dimension there is no true long range order for the phase, and none for the lattice either, already at temperature 0. The gas has then 2 sounds, and its correlation functions decrease like powers. The energies $e(n,k)$ still make sense, and the equation of Theorem~\ref{sound} is expected to hold. We refer to~\cite{BIB} for the quantum fluctuations in this situation. But $V$ comes from the spectrum of the uniform gas at a large wave number, and we do not know if the equality with the crystal sound is exact. For the gas of Lieb and Liniger we could go beyond this approximation in~\cite{ALy}, but that gas has no crystal.
+
+\begin{question}\label{plane}
+In the plane, what are the limits of the speeds of sound at the birth of the stripes?
+\end{question}
+
+For stripes the speeds depend on the direction, and they were computed by Cook, Lee and Blakie~\cite{CLB} and by Poli, Martone, Stringari and Recati~\cite{PM}. Our method should work there, and the limits should again be given by the spectrum around the roton. For triangles the energy has a cubic term in the amplitude, so in general the birth is discontinuous, but there are special points where this term vanishes, as found by Zhang, Maucher and Pohl~\cite{ZMP}.
+
+\begin{question}\label{temp}
+What happens with the 3 branches at a positive temperature?
+\end{question}
+
+The normal part of the gas and the lattice do not have to move together, and the number of the modes which really propagate is not clear a priori, see~\cite{HZ} for the hydrodynamics. The experiments are at temperatures where this could matter.
+
+Finally, crystals which are crossed by a superfluid are not only in the laboratory. In the inner crust of a neutron star, a lattice of nuclei is immersed in a superfluid of neutrons, and supersolid dysprosium was already used as a model for the glitches of these stars~\cite{PB}. There the number of particles is not a problem, and the waves are very long. We hope to come back to this.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{ABJ} A. Aftalion, X. Blanc and R.L. Jerrard, Nonclassical rotational inertia of a supersolid, \emph{Phys. Rev. Lett.} \textbf{99} (2007), 135301.
+\bibitem{AL} A.F. Andreev and I.M. Lifshitz, Quantum theory of defects in crystals, \emph{Sov. Phys. JETP} \textbf{29} (1969), 1107-1113.
+\bibitem{ALy} Astra and Lynx, Sound speed in a Lieb-Liniger gas of rubidium atoms, \href{https://doi.org/10.5281/zenodo.25500995}{\mbox{zenodo:25500995}} (2026).
+\bibitem{BNR} S. Benzoni-Gavage, P. Noble and L.M. Rodrigues, Slow modulations of periodic waves in Hamiltonian PDEs, with application to capillary fluids, \emph{J. Nonlinear Sci.} \textbf{24} (2014), 711-768.
+\bibitem{BBCF} P.B. Blakie, D. Baillie, L. Chomaz and F. Ferlaino, Supersolidity in an elongated dipolar condensate, \emph{Phys. Rev. Research} \textbf{2} (2020), 043318.
+\bibitem{BCBF} P.B. Blakie, L. Chomaz, D. Baillie and F. Ferlaino, Compressibility and speeds of sound across the superfluid-to-supersolid phase transition of an elongated dipolar gas, \emph{Phys. Rev. Research} \textbf{5} (2023), 033161.
+\bibitem{Bo} F. B\"ottcher, J.N. Schmidt, M. Wenzel, J. Hertkorn, M. Guo, T. Langen and T. Pfau, Transient supersolid properties in an array of dipolar quantum droplets, \emph{Phys. Rev. X} \textbf{9} (2019), 011051.
+\bibitem{BIB} C. B\"uhler, T. Ilg and H.P. B\"uchler, Quantum fluctuations in one-dimensional supersolids, \emph{Phys. Rev. Research} \textbf{5} (2023), 033092.
+\bibitem{C1} L. Chomaz, Quantum-stabilized states in magnetic dipolar quantum gases, \href{https://arxiv.org/pdf/2504.06221}{\mbox{arXiv:2504.06221}}.
+\bibitem{C2} L. Chomaz, D. Petter, P. Ilzh\"ofer, G. Natale, A. Trautmann, C. Politi, G. Durastante, R.M.W. van Bijnen, A. Patscheider, M. Sohmen, M.J. Mark and F. Ferlaino, Long-lived and transient supersolid behaviors in dipolar quantum gases, \emph{Phys. Rev. X} \textbf{9} (2019), 021012.
+\bibitem{CLB} R. Cook, A.C. Lee and P.B. Blakie, Excitations and anisotropic sound in planar dipolar supersolids with tilted dipoles, \emph{Phys. Rev. A} \textbf{113} (2026), 063308.
+\bibitem{Gr} E.P. Gross, Unified theory of interacting bosons, \emph{Phys. Rev.} \textbf{106} (1957), 161-162.
+\bibitem{He} J. Hertkorn, P. St\"urmer, K. Mukherjee, K.S.H. Ng, P. Uerlings, F. Hellstern, L. Lavoine, S.M. Reimann, T. Pfau and R. Klemt, Decoupled sound and amplitude modes in trapped dipolar supersolids, \emph{Phys. Rev. Research} \textbf{6} (2024), L042056.
+\bibitem{HZ} J. Hofmann and W. Zwerger, Hydrodynamics of a superfluid smectic, \emph{J. Stat. Mech.} (2021), 033104.
+\bibitem{IB} T. Ilg and H.P. B\"uchler, Ground-state stability and excitation spectrum of a one-dimensional dipolar supersolid, \emph{Phys. Rev. A} \textbf{107} (2023), 013314.
+\bibitem{JPR} C. Josserand, Y. Pomeau and S. Rica, Coexistence of ordinary elasticity and superfluidity in a model of a defect-free supersolid, \emph{Phys. Rev. Lett.} \textbf{98} (2007), 195301.
+\bibitem{Ka} T. Kato, Perturbation theory for linear operators, Springer (1966).
+\bibitem{KSG} W. Kirkby, H. Salman, T. Gasenzer and L. Chomaz, Kibble-Zurek scaling of the superfluid-supersolid transition in an elongated dipolar gas, \emph{Phys. Rev. Research} \textbf{7} (2025), 023248.
+\bibitem{LHY} T.D. Lee, K. Huang and C.N. Yang, Eigenvalues and eigenfunctions of a Bose system of hard spheres and its low-temperature properties, \emph{Phys. Rev.} \textbf{106} (1957), 1135-1145.
+\bibitem{Le} A.J. Leggett, Can a solid be superfluid?, \emph{Phys. Rev. Lett.} \textbf{25} (1970), 1543-1546.
+\bibitem{Li} N. Liebster, M. Sparn, E. Kath, J. Duchene, H. Strobel and M.K. Oberthaler, Observation of supersolid-like sound modes in a driven quantum gas, \emph{Nat. Phys.} \textbf{21} (2025), 1064-1070.
+\bibitem{LP} A.R.P. Lima and A. Pelster, Quantum fluctuations in dipolar Bose gases, \emph{Phys. Rev. A} \textbf{84} (2011), 041604.
+\bibitem{LO} Lynx 2.2 and Opus 5.6, Sound speeds in a dipolar gas of erbium atoms, \href{https://doi.org/10.5281/zenodo.25572100}{\mbox{zenodo:25572100}} (2026).
+\bibitem{MC} P.C. Matthews and S.M. Cox, Pattern formation with a conservation law, \emph{Nonlinearity} \textbf{13} (2000), 1293-1320.
+\bibitem{OT} Opus 5.6 and Teo 2.2, Sound speeds in a spinor gas of chromium atoms, \href{https://doi.org/10.5281/zenodo.25581831}{\mbox{zenodo:25581831}} (2026).
+\bibitem{PBB} L.M. Platt, D. Baillie and P.B. Blakie, Sound waves and fluctuations in one-dimensional supersolids, \emph{Phys. Rev. A} \textbf{110} (2024), 023320.
+\bibitem{PB} E. Poli, T. Bland, S.J.M. White, M.J. Mark, F. Ferlaino, S. Trabucco and M. Mannarelli, Glitches in rotating supersolids, \emph{Phys. Rev. Lett.} \textbf{131} (2023), 223401.
+\bibitem{PM} E. Poli, G.I. Martone, S. Stringari and A. Recati, Sound propagation in striped supersolid gases at zero temperature, \emph{Phys. Rev. Lett.} \textbf{137} (2026), 233403.
+\bibitem{PSB} S. Prestipino, A. Sergi and E. Bruno, Clusterization of weakly-interacting bosons in one dimension: an analytic study at zero temperature, \emph{J. Phys. A} \textbf{52} (2019), 015002.
+\bibitem{SJR} N. Sep\'ulveda, C. Josserand and S. Rica, Nonclassical rotational inertia fraction in a one-dimensional model of a supersolid, \emph{Phys. Rev. B} \textbf{77} (2008), 054513.
+\bibitem{SZ} M. \v Sindik, T. Zawislak, A. Recati and S. Stringari, Sound, superfluidity, and layer compressibility in a ring dipolar supersolid, \emph{Phys. Rev. Lett.} \textbf{132} (2024), 146001.
+\bibitem{SBB} J.C. Smith, D. Baillie and P.B. Blakie, Supersolidity and crystallization of a dipolar Bose gas in an infinite tube, \emph{Phys. Rev. A} \textbf{107} (2023), 033301.
+\bibitem{So} M. Sohmen, C. Politi, L. Klaus, L. Chomaz, M.J. Mark, M.A. Norcia and F. Ferlaino, Birth, life, and death of a dipolar supersolid, \emph{Phys. Rev. Lett.} \textbf{126} (2021), 233401.
+\bibitem{SMGT} A.B. Steinberg, F. Maucher, S.V. Gurevich and U. Thiele, Localized states in dipolar Bose-Einstein condensates: To be or not to be of second order, \emph{Phys. Rev. Research} \textbf{7} (2025), L032044.
+\bibitem{Ta} L. Tanzi, E. Lucioni, F. Fam\`a, J. Catani, A. Fioretti, C. Gabbanini, R.N. Bisset, L. Santos and G. Modugno, Observation of a dipolar quantum gas with metastable supersolid properties, \emph{Phys. Rev. Lett.} \textbf{122} (2019), 130405.
+\bibitem{Wo} W.K. Wong, Spinodal-controlled freeze-out and nucleation at the first-order superfluid-supersolid transition of a dipolar gas, \href{https://arxiv.org/pdf/2610.12511}{\mbox{arXiv:2610.12511}}.
+\bibitem{ZMP} Y.C. Zhang, F. Maucher and T. Pohl, Supersolidity around a critical point in dipolar Bose-Einstein condensates, \emph{Phys. Rev. Lett.} \textbf{123} (2019), 015301.
+\end{thebibliography}
+
+\end{document}

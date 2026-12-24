@@ -1,0 +1,26 @@
+n=900 a_c=87.22741 beta=0.5081, limits V^2=0.3943 and c_+^2=-0.6974 (mm/s)^2
+a_c-a=0.01000 eta=0.0453 f=0.9843, squared speeds: compressibility -0.6363, sounds 0.3987 -0.6119
+a_c-a=0.03000 eta=0.0771 f=0.9551, squared speeds: compressibility -0.5315, sounds 0.4086 -0.4743
+a_c-a=0.06000 eta=0.1065 f=0.9156, squared speeds: compressibility -0.4063, sounds 0.4256 -0.3261
+a_c-a=0.10000 eta=0.1338 f=0.8691, squared speeds: compressibility -0.2793, sounds 0.4517 -0.1962
+    q=0.015, omega^2/q^2 from the spectrum: [-0.1878  0.4514]
+    q=0.020, omega^2/q^2 from the spectrum: [-0.1812  0.451 ]
+    q=0.030, omega^2/q^2 from the spectrum: [-0.1635  0.4502]
+    q=0.050, omega^2/q^2 from the spectrum: [-0.1187  0.449 ]
+    q=0.080, omega^2/q^2 from the spectrum: [-0.0527  0.4484]
+    q=0.120, omega^2/q^2 from the spectrum: [0.0118 0.4498]
+    q=0.200, omega^2/q^2 from the spectrum: [0.0753 0.4553]
+    q=0.300, omega^2/q^2 from the spectrum: [0.0958 0.4456]
+a_c-a=0.15000 eta=0.1590 f=0.8185, squared speeds: compressibility -0.1609, sounds 0.4873 -0.0969
+a_c-a=0.20000 eta=0.1789 f=0.7742, squared speeds: compressibility -0.0711, sounds 0.5229 -0.0373
+a_c-a=0.25000 eta=0.1955 f=0.7347, squared speeds: compressibility -0.0003, sounds 0.5566 -0.0001
+a_c-a=0.30000 eta=0.2097 f=0.6991, squared speeds: compressibility 0.0574, sounds 0.5871 0.0238
+a_c-a=0.40000 eta=0.2334 f=0.6369, squared speeds: compressibility 0.1461, sounds 0.6381 0.0504
+    q=0.015, omega^2/q^2 from the spectrum: [0.0613 0.7402]
+    q=0.020, omega^2/q^2 from the spectrum: [0.0559 0.6916]
+    q=0.030, omega^2/q^2 from the spectrum: [0.0505 0.6536]
+    q=0.050, omega^2/q^2 from the spectrum: [0.0452 0.6244]
+    q=0.080, omega^2/q^2 from the spectrum: [0.0398 0.5974]
+    q=0.120, omega^2/q^2 from the spectrum: [0.0351 0.5673]
+    q=0.200, omega^2/q^2 from the spectrum: [0.0317 0.5195]
+    q=0.300, omega^2/q^2 from the spectrum: [0.031 0.47 ]

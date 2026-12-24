@@ -1,0 +1,13 @@
+n=  970.00 a_c= 87.9110 V=0.6350 c_+=0.1518 nu= 1.7753 | derivatives of c_1^2 and c_2^2:     0.764     1.196, formula for c_2^2     1.197
+n=  985.00 a_c= 88.0443 V=0.6364 c_+=0.3263 nu= 1.6832 | derivatives of c_1^2 and c_2^2:     0.911     0.619, formula for c_2^2     0.620
+n= 1000.00 a_c= 88.1733 V=0.6378 c_+=0.4219 nu= 1.6062 | derivatives of c_1^2 and c_2^2:     1.120     0.099, formula for c_2^2     0.100
+n= 1010.00 a_c= 88.2571 V=0.6387 c_+=0.4694 nu= 1.5616 | derivatives of c_1^2 and c_2^2:     1.317    -0.259, formula for c_2^2    -0.259
+n= 1020.00 a_c= 88.3390 V=0.6396 c_+=0.5090 nu= 1.5214 | derivatives of c_1^2 and c_2^2:     1.590    -0.665, formula for c_2^2    -0.668
+n= 1035.00 a_c= 88.4588 V=0.6410 c_+=0.5582 nu= 1.4682 | derivatives of c_1^2 and c_2^2:     2.271    -1.507, formula for c_2^2    -1.535
+n= 1100.00 a_c= 88.9369 V=0.6465 c_+=0.6964 nu= 1.3049 | derivatives of c_1^2 and c_2^2:     3.123    -2.743, formula for c_2^2    -2.905
+n= 1300.00 a_c= 90.0751 V=0.6616 c_+=0.8839 nu= 1.0876 | derivatives of c_1^2 and c_2^2:     0.528    -0.438, formula for c_2^2    -0.438
+n= 1500.00 a_c= 90.8570 V=0.6744 c_+=0.9773 nu= 1.0101 | derivatives of c_1^2 and c_2^2:     0.307    -0.275, formula for c_2^2    -0.275
+n= 1000.00 a_c= 88.1733 V=0.6378 c_+=0.4219 nu= 1.6062 | derivatives of c_1^2 and c_2^2:     1.120     0.099, formula for c_2^2     0.100
+n= 1005.00 a_c= 88.2154 V=0.6382 c_+=0.4468 nu= 1.5833 | derivatives of c_1^2 and c_2^2:     1.211    -0.076, formula for c_2^2    -0.076
+n= 1002.83 a_c= 88.1972 V=0.6380 c_+=0.4363 nu= 1.5931 | derivatives of c_1^2 and c_2^2:     1.170     0.001, formula for c_2^2     0.001
+the slow sound changes its direction at n=1002.85

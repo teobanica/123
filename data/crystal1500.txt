@@ -1,0 +1,16 @@
+density 1500: a_c=90.8570, period 2.9417 micron, V=0.6744, c0=1.0326, c+=0.9773 mm/s
+a=90.8470 period 2.9423 eta=0.0210 f=0.9966 contrast=0.0808 c1=0.9789 c2=0.6723 c_kappa=0.9773 lattice=0.6745
+a=90.8170 period 2.9440 eta=0.0419 f=0.9865 contrast=0.1608 c1=0.9834 c2=0.6664 c_kappa=0.9774 lattice=0.6750
+a=90.7570 period 2.9475 eta=0.0662 f=0.9665 contrast=0.2516 c1=0.9919 c2=0.6550 c_kappa=0.9776 lattice=0.6760
+a=90.6570 period 2.9535 eta=0.0936 f=0.9338 contrast=0.3499 c1=1.0048 c2=0.6373 c_kappa=0.9780 lattice=0.6776
+a=90.5070 period 2.9627 eta=0.1236 f=0.8863 contrast=0.4517 c1=1.0216 c2=0.6132 c_kappa=0.9784 lattice=0.6801
+a=90.3570 period 2.9721 eta=0.1474 f=0.8404 contrast=0.5270 c1=1.0362 c2=0.5911 c_kappa=0.9788 lattice=0.6826
+a=90.1070 period 2.9883 eta=0.1800 f=0.7678 contrast=0.6208 c1=1.0568 c2=0.5578 c_kappa=0.9793 lattice=0.6869
+a=89.8570 period 3.0054 eta=0.2071 f=0.6999 contrast=0.6905 c1=1.0739 c2=0.5275 c_kappa=0.9796 lattice=0.6912
+a=89.5070 period 3.0305 eta=0.2393 f=0.6122 contrast=0.7629 c1=1.0934 c2=0.4889 c_kappa=0.9798 lattice=0.6973
+a=89.1570 period 3.0572 eta=0.2670 f=0.5330 contrast=0.8163 c1=1.1089 c2=0.4536 c_kappa=0.9796 lattice=0.7033
+a=88.8570 period 3.0815 eta=0.2880 f=0.4714 contrast=0.8514 c1=1.1197 c2=0.4254 c_kappa=0.9791 lattice=0.7085
+a=88.3570 period 3.1248 eta=0.3187 f=0.3808 contrast=0.8951 c1=1.1336 c2=0.3818 c_kappa=0.9779 lattice=0.7171
+a=87.8570 period 3.1719 eta=0.3451 f=0.3041 contrast=0.9257 c1=1.1432 c2=0.3417 c_kappa=0.9761 lattice=0.7256
+a=87.3570 period 3.2230 eta=0.3680 f=0.2399 contrast=0.9474 c1=1.1493 c2=0.3047 c_kappa=0.9740 lattice=0.7341
+a=86.8570 period 3.2784 eta=0.3880 f=0.1868 contrast=0.9630 c1=1.1524 c2=0.2705 c_kappa=0.9714 lattice=0.7424
