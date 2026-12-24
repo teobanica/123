@@ -1,0 +1,28 @@
+{
+  "title": "Sound speeds in a supersolid gas of dysprosium atoms",
+  "description": "<p>A gas of dysprosium atoms in a tube can become a supersolid, that is, a crystal and a superfluid at the same time. We study the crystals which are born when the roton minimum of the uniform gas touches 0, in the extended Gross-Pitaevskii model. A supersolid has 2 sounds. When the birth is continuous and stable, one of the 2 speeds tends to the slope V of the cone formed by the spectrum around the roton. The other one is the old sound of the uniform gas, after a jump, and the squared speed jumps down by an amount proportional to a<sub>c</sub>&prime;(n)<sup>2</sup>, where a<sub>c</sub> is the critical scattering length and n is the density. Our main result is the law of the 3 low branches near the birth, for the phase, the translations and the amplitude. The coupling in this law is given by the same jump, and the law is uniform in the wave number. For every stable crystal we also find an exact identity which shows how the 2 speeds repel each other. The proofs work for a large class of interactions, and on a line everything is explicit. For dysprosium 164 in a tube of 150 Hz we compute all the constants. For densities between 810 and 966 atoms per micrometer the birth is continuous for a crystal with fixed density, but this crystal is unstable. Just above 966 the slow sound becomes faster when the crystal grows, and this changes at the density 1003.</p><p>The record contains the paper and the Python programs used for the computations.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Opus 5.6"
+    }
+  ],
+  "keywords": [
+    "dysprosium",
+    "supersolid",
+    "dipolar gas",
+    "roton",
+    "sound speed",
+    "Gross-Pitaevskii equation",
+    "quantum fluctuations",
+    "bifurcation",
+    "superfluid fraction",
+    "amplitude mode"
+  ]
+}
